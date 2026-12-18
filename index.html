@@ -107,29 +107,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 :root{--ink:#1c1b19;--gold:#ffb000;--white:#fffefa;--side:clamp(22px,4vw,82px);--edge:clamp(18px,4.1svh,55px);font-family:Geist,Arial,sans-serif;color:var(--ink);background:var(--white);scrollbar-width:none;overscroll-behavior-y:none}
 ::-webkit-scrollbar{display:none}
 body,h1,h2,p,form{margin:0}
-body{-webkit-font-smoothing:antialiased}
+body{-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button{color:inherit;border:0;background:none;padding:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid #1262ad;outline-offset:3px;border-radius:20px}
 .sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#story{height:1300vh;height:1300svh}
-#frame{height:100vh;height:100dvh;position:sticky;top:0;isolation:isolate;overflow:clip;user-select:none;background:var(--white)}
-#scene,#cast,#world{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+/* The track is independent of the retracting browser toolbar. Only the
+   viewport changes height. The landscape can extend behind the notch. */
+#story{height:1300vh;height:calc(1200svh + 100dvh);overflow-anchor:none}
+#viewport{height:100vh;height:100dvh;position:sticky;top:0;isolation:isolate;overflow:hidden;user-select:none;background:var(--white)}
+#frame{position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);container:film / size}
+#scene,#cast,#world{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #original>svg{overflow:visible}
 #hello,#forward{position:absolute;border-radius:42%}
-#home{width:clamp(120px,12vw,180px)}
+#home{width:clamp(120px,12vw,180px);min-height:44px}
 #home svg{display:block;width:100%}
-header{position:absolute;top:max(var(--edge),env(safe-area-inset-top));left:var(--side);right:var(--side);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+header{position:absolute;top:var(--edge);left:var(--side);right:var(--side);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 header button{pointer-events:auto}
 .action{display:inline-flex;font-size:clamp(14px,1.2vw,18px);font-weight:560;letter-spacing:-.02em;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:.82em 1.4em;background:var(--ink);color:#fff;border-radius:100px;transition:scale .18s ease}
 .action svg{color:var(--gold);transition:transform .24s}
 .action:hover svg{transform:translate(2px,-2px)}
 .action:active,#home:active{scale:.96}
-#player{position:absolute;bottom:max(calc(var(--edge) * .68),env(safe-area-inset-bottom));left:calc(var(--side) - 8px);right:calc(var(--side) - 8px);display:flex;align-items:center;gap:clamp(10px,1.4vw,24px)}
+#player{position:absolute;bottom:calc(var(--edge) * .68);left:calc(var(--side) - 8px);right:calc(var(--side) - 8px);display:flex;align-items:center;gap:clamp(10px,1.4vw,24px);isolation:isolate}
+#player::before{content:"";position:absolute;z-index:-1;inset:-22px -15vw calc(-1 * var(--edge) - env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(transparent,var(--white) 34%)}
 #player button{width:44px;height:44px;display:grid;place-items:center;flex:none;transition:transform .2s}
 #player button:hover{transform:scale(1.11)}
 #play path{display:none}
 #play:not([data-state]) .play,#play[data-state=playing] .pause,#play[data-state=end] .replay{display:block}
-#chapter{min-width:8.8em;font-size:clamp(13px,1.04vw,17px);font-weight:590;letter-spacing:-.018em;white-space:nowrap}
+#chapter{flex:0 0 8.8em;font-size:clamp(13px,1.04vw,17px);font-weight:590;letter-spacing:-.018em;white-space:nowrap}
 #track{position:relative;display:grid;align-items:center;height:44px;flex:auto;min-width:70px}
 #rail{position:relative;border-radius:12px;background:#1c1b1924;height:3px;margin:0 6px}
 #played{height:100%;background:#27241e;border-radius:10px;width:var(--progress)}
@@ -140,7 +144,7 @@ header button{pointer-events:auto}
 #scrub{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.001;cursor:pointer;touch-action:none}
 #scrub::-webkit-slider-thumb{appearance:none;width:12px;height:22px}
 #scrub::-moz-range-thumb{width:12px;height:22px;border:none}
-#track:focus-within #rail{outline:2px solid #1262ad;outline-offset:8px}
+#track:has(#scrub:focus-visible) #rail{outline:2px solid #1262ad;outline-offset:6px}
 #mobile{position:absolute;left:0;top:0;height:838px;width:418px;transform-origin:0 0;border-radius:57px;box-shadow:inset 0 0 0 2px #25231f,inset 0 0 0 5px #625f58,0 27px 48px -12px #30250930,0 5px 12px #44320e12;background:#191916;will-change:transform}
 #display{position:absolute;inset:14px;border-radius:44px;overflow:hidden;background:white;isolation:isolate}
 #mobile>b{position:absolute;top:25px;left:156px;width:106px;height:30px;background:#111;border-radius:30px;box-shadow:0 0 0 1px #0001}
@@ -167,32 +171,25 @@ header button{pointer-events:auto}
 @keyframes marks{0%,12%,100%{transform:scale(1)}4%{transform:scale(1.15)}8%{transform:scale(.93)}}
 @keyframes tip{0%,20%,52%,100%{transform:none}36%{transform:translate(-5px,8px) rotate(-6deg)}}
 @keyframes wind{0%,20%,52%,100%{transform:none}36%{transform:scale(1.006,1.036) skewX(-1.3deg)}}
-#preview{width:min(440px,100%);height:min(932px,94dvh);max-height:100dvh;max-width:100vw;padding:0;border:0;color:var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 14px 100px #0001}
+#preview{width:min(440px,100%);height:min(932px,94dvh);max-height:100dvh;max-width:100vw;padding:0;border:0;color:var(--ink);border-radius:28px;overflow:hidden;overscroll-behavior:contain;box-shadow:0 14px 100px #0001}
 #preview[open]{display:flex;flex-direction:column}
 #preview::backdrop{background:#14141045;backdrop-filter:blur(12px)}
 #previewTop{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 22px;background:#fff;border-bottom:1px solid #19191514}
 #previewTop strong{font-size:16px;font-weight:625;letter-spacing:-.03em}
 #previewTop button{width:44px;height:44px;display:grid;place-items:center}
-#device{flex:1;position:relative;min-height:0;display:grid;place-items:center;background:#f9f9f5}
+#device{flex:1;position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:#f9f9f5}
 #device iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-body:has(dialog[open]){overflow:hidden}
-@media(max-width:650px){
- :root{--edge:20px;--side:20px}
- #chapter{min-width:0;font-size:12px}
- #player{gap:8px}
- #home{width:118px}
- .action{padding:10px 15px;min-height:40px;gap:9px;font-size:13px}
- #preview{height:100dvh;width:100vw;border-radius:0}
- #previewTop{padding-top:max(2px,env(safe-area-inset-top))}
+html:has(#preview[open]),body:has(#preview[open]){overflow:hidden}
+@media(max-width:480px){
+ #preview{height:100dvh;width:100%;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ #previewTop{padding-block:3px}
 }
-@media(max-width:360px){#chapter{display:none}}
-@media(max-height:540px){
- :root{--edge:9px;--side:22px}
- #home{width:100px}
- .action{min-height:34px;padding:8px 14px;font-size:12px;gap:6px}
- #player{bottom:0}
+@media(max-height:500px) and (min-width:481px){
+ #preview[open]{flex-direction:row-reverse;width:min(488px,100vw);height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));border-radius:16px}
+ #previewTop{padding:2px;align-items:flex-start;border:0;border-left:1px solid #19191514}
+ #previewTop strong{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#story{height:820svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#story{height:calc(720svh + 100dvh)}}
 
 /* Once the camera comes back to Lu, the invitation takes over from the header. */
 .action[hidden]{display:none}
@@ -201,10 +198,32 @@ body:has(dialog[open]){overflow:hidden}
 #tryNow:hover{background:#302d26}
 #tryNow:active{scale:.97}
 #sw-film.reply .sw-dock>div:nth-child(5):after{position:absolute;content:'';top:-3px;right:13px;width:12px;height:12px;border-radius:50%;background:#ffb000;border:2px solid white}
-@media(max-height:560px){
- #tryNow{min-height:34px;padding:.65em .8em;font-size:14px;gap:10px;top:78.5%}
+@container film (max-width:650px){
+ header,#player{--edge:clamp(10px,3cqh,20px);--side:clamp(12px,5cqw,20px)}
+ #chapter{font-size:12px}
+ #player{gap:8px}
+ #home{width:min(32cqw,118px)}
+ #demo{padding:10px 15px;gap:9px;font-size:13px}
+ #tryNow{width:min(74cqw,14.6em)}
+}
+@container film (max-width:540px) and (min-height:541px){
+ #player{gap:6px}
+ #chapter{position:absolute;top:0;left:50%;transform:translateX(-50%);line-height:16px;pointer-events:none}
+ #track{padding-top:16px}
+ #rail{height:4px}
+ #rail b{height:17px}
+}
+@container film (max-height:560px){
+ header,#player{--edge:4px;--side:clamp(12px,3cqw,24px)}
+ #home{width:100px}
+ #demo{min-height:38px;padding:8px 14px;font-size:12px;gap:6px}
+ #demo::before{content:"";position:absolute;inset-block:0;width:110px}
+ #player{bottom:0;gap:6px}
+ #player::before{top:-12px;background:linear-gradient(transparent,var(--white) 32%)}
+ #tryNow{min-height:40px;padding:.65em .8em;font-size:14px;gap:10px;top:min(78.5%,100% - 66px)}
  #tryNow svg{width:18px;height:18px}
 }
+@container film (max-height:540px) and (max-width:470px){#chapter{display:none}}
 
 /* The movie scales this 390 × 810 artboard and its contents together. */
 #sw-film{
@@ -310,6 +329,7 @@ body:has(dialog[open]){overflow:hidden}
 <main id="story" aria-labelledby="heading">
  <h1 class="sr" id="heading">Mit Lu durch die Welt von swapilu</h1>
  <p class="sr">Scrolle, tippe auf Abspielen oder benutze die Pfeiltasten nach rechts und links. Lu sucht jemanden zum Zusammenarbeiten. Er klopft bei Mila. Er baut ihre Website, dafür schneidet sie seinen Film. In den Reels entdeckt er weitere Talente. Lu schreibt Webdesign auf einen Zettel und teilt sein Angebot im Feed. Nico bietet an, sein Logo zu entwerfen, und fragt nach einer Website. Lu dreht sich zu dir. Und was kannst du?</p>
+ <div id="viewport">
  <div id="frame">
   <div id="scene" aria-hidden="true" hidden>
    <svg id="world" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#26231f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
@@ -1750,6 +1770,7 @@ Dein Projekt ist im Feed</div>
    </button>
   </div>
  </div>
+ </div>
 </main>
 <dialog id="preview" aria-label="Vorschau der swapilu-App">
  <div id="previewTop"><strong>swapilu · Demo</strong><form method="dialog"><button type="submit" aria-label="Demo schließen" autofocus><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 5L19 19M19 5L5 19"/></svg></button></form></div>
@@ -2103,7 +2124,7 @@ function makeJourney(){
    }
   }
  }
- function paint(t,W,H,quiet=false){
+ function paint(t,W,H,quiet=false,bounds={}){
   const s=(a,b)=>smooth((t-a)/(b-a)),gate=(a,b,c,d)=>s(a,b)*(1-s(c,d));
   const pulse=(a,b)=>sin(PI*s(a,b));
   const narrow=smooth((1.29-W/H)/.58);
@@ -2112,6 +2133,12 @@ function makeJourney(){
   const unit=min(H*.00092,W*.00143);
   const pull=s(0,12),street=s(16,28),lean=s(30,34),leave=s(41,52),moveOn=s(65,75),finish=s(90,97);
   const portrait=smooth((1.10-W/H)/.38);
+  // Measure the usable picture independently of the phone's aspect ratio.
+  // The drawing can bleed behind the bars, but the glass and text never do.
+  const gutter=min(20,max(8,W*.023));
+  const header=bounds.header||(H<=560?51:max(68,H*.04+49));
+  const bottom=H-(bounds.player||(H<=560?46:50+min(38,H*.028)));
+  const column=W/H<.84;
   const reading=gate(47,53,65,72);
   const distance=150*s(3,14)+702*street-62*lean+1020*leave+785*moveOn;
   const stride=gate(3,4.6,12,14)+gate(16,17.4,26.5,28)+gate(30,30.6,33,34)+gate(41,42,50.7,52)+gate(65,66.1,73.6,75);
@@ -2122,16 +2149,19 @@ function makeJourney(){
   const ground=H*(.817-.074*pull+.025*street-.009*leave+.025*moveOn-.023*finish)+k*stride*8*sin(distance/88);
   const phoneEnter=s(20.8,26);
   const atDoor=portrait*(1-s(42.4,48.2));
-  const talks=gate(43,45.8,52.4,54.1)+gate(69.7,72,76.8,78.6)+s(93,96);
-  const stack=portrait*talks;
+  const talks=gate(42.4,44.6,52.4,54.1)+gate(68.9,71,77,78.6)+s(92,94.8);
+  const stack=column?talks:0;
   const full=min(H*blend(.34,.35),W*blend(.25,.49))*(1+.14*reading+.025*moveOn);
-  const regularWidth=mix(full,min(H*.26,full),stack);
-  const phoneWidth=mix(regularWidth,min(W*.475,H*.253),atDoor);
+  const resting=mix(full,min(W*.462,H*.281),atDoor);
+  const sky=mix(header,header+(bottom-header)*.36,smooth(stack*1.55));
+  const phoneWidth=min(mix(resting,min(H*.26,resting),stack),(bottom-sky)*418/838);
   const phoneScale=phoneWidth/418;
-  const px=W*(blend(.801,.727)-blend(.139,.041)*reading+.022*atDoor+.35*(1-phoneEnter));
-  const py=mix(H*(blend(.513,.547)+.027*(1-phoneEnter)+stack*.055),
-    max(H*.123+419*phoneScale,ground-zoom*276-419*phoneScale),atDoor);
-  const left=px-phoneWidth/2,top=py-phoneScale*419;
+  const center=W*(blend(.801,.727)-blend(.139,.041)*reading+.022*atDoor);
+  const px=min(W-gutter-phoneWidth/2,center)+W*.35*(1-phoneEnter);
+  const ideal=mix(H*(blend(.513,.547)+.027*(1-phoneEnter)+stack*.073)-419*phoneScale,
+    max(H*.123,ground-zoom*276-838*phoneScale),atDoor);
+  const left=px-phoneWidth/2,top=max(sky,min(bottom-838*phoneScale,ideal));
+  const py=top+419*phoneScale;
   const phone=node.mobile;
   phone.style.transform=`translate3d(${left}px,${top}px,0) scale(${phoneScale})`;
   phone.style.opacity=phoneEnter;phone.style.visibility=phoneEnter?'visible':'hidden';
@@ -2170,9 +2200,12 @@ function makeJourney(){
   opacity('invitation',invited);
   node['sw-film'].classList.toggle('reply',t>=100.6);
   if(postmark||reply){
-   const ratio=min(W/650,H/810,blend(W/1140,W/650));
-   const targetX=mix(min(left-304*ratio,W*.426),W*.475,portrait);
-   const targetY=mix(min(H*.215,footY-650*size-105*ratio),max(.19*H,min(top-131*ratio,H*.218)),portrait);
+   const replyTop=column?header:H*.055;
+   const replyBottom=column?top-gutter:footY-650*size;
+   const replyWidth=(column?W:left)-2*gutter;
+   const ratio=min(replyWidth/592,(replyBottom-replyTop)/225,H/810,blend(W/1140,W/650));
+   const targetX=max(gutter+275*ratio,min(W*(column?.475:.426),replyWidth+gutter-317*ratio));
+   const targetY=max(replyTop+101*ratio,min(H*.215,replyBottom-124*ratio));
    const flight=s(100.2,103.6);
    const point=f=>{
     const a=px+phoneWidth*.15,b=py-phoneWidth*.54;
@@ -2185,7 +2218,7 @@ function makeJourney(){
    path('airmailTrail','M'+dots.join('L'));
    tr('answer',targetX,targetY,ratio*(.27+.73*reply+.115*sin(PI*reply)),-2+6*(1-reply));
    // Keep the accent strokes clear of the header on short portrait screens.
-   opacity('replyMarks',W<H?smooth((targetY-139*ratio-64)/16):1);
+   opacity('replyMarks',column?smooth((targetY-139*ratio-header)/16):1);
   }
   // The world recedes in layers. Lu gets closer, stays in the same shot and
   // looks out of the picture, with the original opening marks framing him.
@@ -2231,7 +2264,7 @@ function makeJourney(){
    // The arrow follows the responsive button, even on narrow screens.
    const ax=heroX+heroSize*212,ay=heroY-heroSize*151;
    const buttonFont=H<=560?14:max(16,min(23,H*.021));
-   const ex=W*.5+min(W*.37,7.3*buttonFont)+min(15,W*.03),ey=H*(H<=560?.77:.79);
+   const ex=W*.5+min(W*.37,7.3*buttonFont)+min(15,W*.03),ey=H<=560?min(H*.77,H-69):H*.79;
    const cx=min(W*.959,max(ax,ex)+min(W*.135,H*.155));
    const loop=min(H*.042,W*.048);
    path('lastLoop',`M${ax} ${ay} C${cx} ${ay} ${cx+loop*.7} ${ay+loop*2.7} ${cx-loop} ${ay+loop*2.15} C${cx-loop*2.4} ${ay+loop*1.6} ${cx} ${ay+loop*.41} ${cx} ${ay+loop*2.32} Q${cx} ${ey-loop*.36} ${ex} ${ey}`);
@@ -2284,15 +2317,18 @@ function makeJourney(){
     });
     tr('underline',0,which>=2?-14:0);previousThought=which;
    }
-   const scale=min(blend(W*.00087,W*.00173),H*(which===2?.00096:.0012),k*1.25);
-   const aboveHat=footY-size*(555+44*writingZoom);
-   const stacked=which>0?portrait:0;
-   const cx=max(scale*242+6,min(lx+scale*32,phoneEnter===1?left-scale*231:W-scale*248));
-   const preferredY=max((which===2?max(25,.051*H):max(56,.095*H))+scale*121,aboveHat-164*scale);
-   const cy=mix(preferredY,max(max(59,.092*H)+scale*121,min(preferredY,top-scale*106-13)),stacked);
+   const stacked=which>0&&column;
+   const right=which===0||stacked?W:left;
+   const aboveHat=footY-size*(566+44*writingZoom);
+   const headroom=W/H>1.55?max(12,H*.045):header;
+   const cloudBottom=min(aboveHat-5,stacked?top-gutter:Infinity);
+   const scale=min(blend(W*.00087,W*.00173),H*(which===2?.00096:.0012),k*1.25,
+    (right-2*gutter)/472,max(.1,(cloudBottom-headroom)/241));
+   const cx=max(gutter+scale*236,min(lx+scale*32,right-gutter-scale*236));
+   const cy=max(headroom+scale*131,min(aboveHat-164*scale,cloudBottom-scale*110));
    tr('thought',cx,cy,scale*((.58+.42*thought)+.10*sin(thought*PI)),-3+which);
    const offX=(lx-cx)/scale,offY=(aboveHat-cy)/scale;
-   const endX=min(116,max(-116,offX*.85)),endY=max(133,offY-18);
+   const endX=min(116,max(-116,offX*.85)),endY=max(114,offY-18);
    const tail=node.cloudTail.children;
    const count=max(2,min(5,Math.round((endY-88)/54)));
    for(let i=0;i<tail.length;i++){
@@ -2464,12 +2500,24 @@ function speed(p){
  const [a,start]=speeds[i-1],[b,end]=speeds[i];
  return start+(end-start)*(p-a)/(b-a);
 }
+const frame=by('frame'),story=by('story'),bounds={};
 let width=1,height=1,range=1,request=0,previous=0,dirty=true;
+let windowWidth=0,windowHeight=0,repositioning=false;
 let playing=false,motion=null,clock=1.03,joy=-10,pointer=0,look=0,lastPose=-100;
 let position=0,last=-1,quiet=false,requested=null;
 function measure(){
- width=by('frame').clientWidth;height=by('frame').clientHeight;
- range=Math.max(1,by('story').offsetHeight-document.documentElement.clientHeight);
+ const travel=Math.max(1,story.offsetHeight-document.documentElement.clientHeight);
+ // On rotation the browser can clamp the old scroll offset to the new end
+ // of the page before the film has had a chance to restore its playhead.
+ if(last>=0&&travel!==range)repositioning=true;
+ range=travel;
+ windowWidth=innerWidth;windowHeight=innerHeight;
+ width=frame.clientWidth;height=frame.clientHeight;
+ const picture=frame.getBoundingClientRect();
+ if(picture.height){
+  bounds.header=frame.querySelector('header').getBoundingClientRect().bottom-picture.top+5;
+  bounds.player=picture.bottom-by('player').getBoundingClientRect().top+4;
+ }
  dirty=true;wake();
 }
 function updateButtons(){
@@ -2492,7 +2540,7 @@ function render(){
  by('rail').style.setProperty('--progress',percent+'%');
  dots.forEach((d,i)=>d.classList.toggle('past',i<scene));
  updateButtons();
- film.paint(t,width,height,quiet);renderScreens(t);
+ film.paint(t,width,height,quiet,bounds);renderScreens(t);
 }
 function wake(){if(!request&&!document.hidden)request=requestAnimationFrame(tick)}
 function tick(ms){
@@ -2510,12 +2558,13 @@ function tick(ms){
  if(requested!==null){
   position=requested;requested=null;
  }
- if(position!==last||dirty){
+ const changed=position!==last||dirty;
+ if(changed){
   if(Math.abs(window.scrollY-position*range/duration)>.55)window.scrollTo(0,position*range/duration);
-  render();dirty=false;
+  render();dirty=false;repositioning=false;
  }
  if(!quiet)clock+=dt;
- if(position!==last||ms-lastPose>=33||last<0){
+ if(changed||ms-lastPose>=33){
   look+=(pointer-look)*(1-Math.exp(-dt*6.8));
   film.act(quiet?1.03:clock,look,clock-joy);lastPose=ms;if(sceneArt.style.opacity)sceneArt.style.removeProperty('opacity');
  }
@@ -2542,6 +2591,8 @@ function jump(forward){
  go(to??0,to===undefined);
 }
 function syncScroll(){
+ if(windowWidth!==innerWidth||windowHeight!==innerHeight)measure();
+ if(repositioning||dialog.open)return;
  const p=duration*clamp(window.scrollY/range);
  if(!motion&&!playing&&requested===null&&Math.abs(position-p)>.005){
   position=p;wake()
@@ -2558,8 +2609,13 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('scroll',syncScroll,{passive:true});
 window.addEventListener('resize',measure);
+if(window.ResizeObserver)new ResizeObserver(measure).observe(frame);
 document.addEventListener('visibilitychange',()=>{previous=0;wake()});
-function preference(){cancel();quiet=reduced.matches;clock=1.03;joy=-10;look=0;last=-1;measure();syncScroll()}
+function preference(){
+ const first=last<0;
+ cancel();quiet=reduced.matches;clock=1.03;joy=-10;look=0;
+ measure();if(first)syncScroll();
+}
 reduced.addEventListener('change',preference);
 window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pointer=(2*e.clientX/innerWidth-1)*.84},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>pointer=0);
