@@ -117,6 +117,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #1262ad;outline-offse
 #viewport{height:100vh;height:100dvh;position:sticky;top:0;isolation:isolate;overflow:hidden;user-select:none;background:var(--white)}
 #frame{position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);container:film / size}
 #scene,#cast,#world{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* Fade only the scenery behind the controls, never Lu, the phone or the CTA. */
+#scene{isolation:isolate}
+#world{z-index:-1}
+#scene::before{content:"";position:absolute;inset:auto -15vw calc(-1 * env(safe-area-inset-bottom,0px));height:calc(66px + var(--edge) * .68 + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--white) 29px)}
 #original>svg{overflow:visible}
 #hello,#forward{position:absolute;border-radius:42%}
 #home{width:clamp(120px,12vw,180px);min-height:44px}
@@ -127,8 +131,7 @@ header button{pointer-events:auto}
 .action svg{color:var(--gold);transition:transform .24s}
 .action:hover svg{transform:translate(2px,-2px)}
 .action:active,#home:active{scale:.96}
-#player{position:absolute;bottom:calc(var(--edge) * .68);left:calc(var(--side) - 8px);right:calc(var(--side) - 8px);display:flex;align-items:center;gap:clamp(10px,1.4vw,24px);isolation:isolate}
-#player::before{content:"";position:absolute;z-index:-1;inset:-22px -15vw calc(-1 * var(--edge) - env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(transparent,var(--white) 34%)}
+#player{position:absolute;bottom:calc(var(--edge) * .68);left:calc(var(--side) - 8px);right:calc(var(--side) - 8px);display:flex;align-items:center;gap:clamp(10px,1.4vw,24px)}
 #player button{width:44px;height:44px;display:grid;place-items:center;flex:none;transition:transform .2s}
 #player button:hover{transform:scale(1.11)}
 #play path{display:none}
@@ -199,7 +202,7 @@ html:has(#preview[open]),body:has(#preview[open]){overflow:hidden}
 #tryNow:active{scale:.97}
 #sw-film.reply .sw-dock>div:nth-child(5):after{position:absolute;content:'';top:-3px;right:13px;width:12px;height:12px;border-radius:50%;background:#ffb000;border:2px solid white}
 @container film (max-width:650px){
- header,#player{--edge:clamp(10px,3cqh,20px);--side:clamp(12px,5cqw,20px)}
+ header,#player,#scene{--edge:clamp(10px,3cqh,20px);--side:clamp(12px,5cqw,20px)}
  #chapter{font-size:12px}
  #player{gap:8px}
  #home{width:min(32cqw,118px)}
@@ -216,14 +219,15 @@ html:has(#preview[open]),body:has(#preview[open]){overflow:hidden}
 @container film (max-height:560px){
  header,#player{--edge:4px;--side:clamp(12px,3cqw,24px)}
  #home{width:100px}
- #demo{min-height:38px;padding:8px 14px;font-size:12px;gap:6px}
- #demo::before{content:"";position:absolute;inset-block:0;width:110px}
+ #demo{position:relative;min-height:38px;padding:8px 14px;font-size:12px;gap:6px}
+ #demo::before{content:"";position:absolute;inset:-3px 0}
  #player{bottom:0;gap:6px}
- #player::before{top:-12px;background:linear-gradient(transparent,var(--white) 32%)}
+ #scene::before{height:calc(56px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--white) 19px)}
  #tryNow{min-height:40px;padding:.65em .8em;font-size:14px;gap:10px;top:min(78.5%,100% - 66px)}
  #tryNow svg{width:18px;height:18px}
 }
 @container film (max-height:540px) and (max-width:470px){#chapter{display:none}}
+@container film (max-width:319px){#tryNow{font-size:14px;gap:6px;padding-inline:8px}}
 
 /* The movie scales this 390 × 810 artboard and its contents together. */
 #sw-film{
