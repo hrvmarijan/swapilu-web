@@ -1175,7 +1175,7 @@ body{min-height:100vh;min-height:100dvh}
 .ticket.pfTicket{
   --edge:top;
   display:grid;margin:0;padding:14px var(--pass-padding) 16px;
-  grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;align-items:start;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:52px;align-items:start;
   border-radius:0 0 22px 22px;color:inherit;background:#ffe5ad
 }
 .ticket.pfTicket:before{border-left:1px dashed #7f50045e}
@@ -1254,7 +1254,7 @@ body{min-height:100vh;min-height:100dvh}
 }
 @container layout (max-width:365px){
   .pfHead{gap:12px;margin-top:14px}
-  .ticket.pfTicket{gap:30px;padding:12px 15px}
+  .ticket.pfTicket{gap:40px;padding:12px 14px}
   .ticket.pfTicket i{width:26px;height:26px}
   .ticket.pfTicket strong{font-size:15px;line-height:20px}
   .pfTitle{font-size:15px}
@@ -1663,15 +1663,16 @@ body{min-height:100vh;min-height:100dvh}
 .luPick{padding:16px 0;min-height:110px}
 .luPick+.luPick{border-top:1px solid var(--line)}
 .luPick>svg{flex:none}
-.pickPhoto{align-self:stretch;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:var(--stamp);color:var(--ink-print);position:relative;width:24%;min-height:78px}
+.pickPhoto{height:92px;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:var(--stamp);color:var(--ink-print);position:relative;width:24%;min-height:78px}
 .pickPhoto img{position:absolute;width:100%;height:100%;object-fit:cover}
 .pickPhoto svg{width:50%;transform:rotate(-10deg)}
 .pickText{flex:1;min-width:0}
 .pickText b{font-size:20px;line-height:24px;letter-spacing:-.042em}
 .pickText small{font-weight:490;color:var(--muted);letter-spacing:-.02em}
 .pickTerms{display:block;font-size:15px;margin-top:2px;letter-spacing:-.028em;overflow-wrap:anywhere;line-height:20px}
-.pickTerms svg,.pickTime svg{vertical-align:-2px}
-.pickTime{margin-top:5px}
+.pickTerms svg,.pickTime svg{display:inline-block;vertical-align:-2px}
+.pickText .pickTime{margin-top:5px;line-height:17px;white-space:normal;overflow-wrap:anywhere;text-wrap:pretty}
+.pickText .pickTime svg{color:var(--success)}
 .luReason{align-items:flex-end;gap:7px;border-radius:16px;background:var(--paper-soft);padding:12px 12px 0 2px;overflow:hidden;margin:2px 0 12px}
 .luReason .luStamp{width:64px;align-self:flex-end}
 #notice:not([hidden]):has(.luStamp){display:flex;gap:8px;align-items:center;overflow:hidden;padding:0 20px 0 5px}
@@ -1732,11 +1733,11 @@ body{min-height:100vh;min-height:100dvh}
 #app .filmLike[aria-pressed=true] svg,#app .filmLove svg,#app .filmSave.saved svg{color:var(--stamp)}
 #app .filmTime{background:var(--stamp)}
 #app .ib .ib-request .ib-ticket{
- --ib-label:#493408;--ib-strip:var(--stamp);color:var(--ink-print);border-radius:18px;min-height:76px;
+ --ib-label:#493408;--ib-strip:var(--stamp);grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);color:var(--ink-print);border-radius:18px;min-height:76px;
  background:var(--stamp)
 }
 #app .ib .ib-request .ib-ticket>svg{color:var(--stamp);background:var(--ink-print);padding:7px;border-radius:50%;box-sizing:content-box}
-#app .ib .ib-request .ib-ticket strong{font-size:17px;letter-spacing:-.04em;font-weight:680}
+#app .ib .ib-request .ib-ticket strong{font-size:17px;letter-spacing:-.04em;font-weight:680;overflow-wrap:anywhere}
 #app .ib .ib-request .ib-ticket small{font-size:13px;font-weight:500;line-height:17px}
 
 /* The plus is always in the same mango button. All four destinations stay named. */
@@ -1767,6 +1768,7 @@ body{min-height:100vh;min-height:100dvh}
 }
 @container layout (max-width:355px){
  .luIntro .luStamp{width:57px}
+ #app .ib .ib-request .ib-ticket strong{font-size:15px}
  .luIntro .luFaces .avatar{width:26px;height:26px}
  .luIntro .luFaces .avatar:nth-child(n+3){display:none}
  .luIntro .luWords small{font-size:13px}
@@ -1784,6 +1786,7 @@ body{min-height:100vh;min-height:100dvh}
 @media (max-height:700px){
  .luIntro{min-height:54px}
  .luIntro .luStamp{width:54px}
+ .credited .cover img{object-position:center 25%}
  #app .post .credited .cover{min-height:184px}
  #app .post .credited:has(.longName) .cover{min-height:220px}
 }
@@ -1797,6 +1800,32 @@ body{min-height:100vh;min-height:100dvh}
 }
 @media (prefers-reduced-motion:reduce){
  #nav:before,#nav .navlink,#nav .navlink svg{transition:none}
+}
+
+.createChoices{display:grid;gap:10px;margin-bottom:8px}
+.createChoice{
+ display:flex;align-items:center;text-align:left;width:100%;gap:10px;
+ background:var(--stamp);color:var(--ink-print);border-radius:19px;
+ padding:13px 14px 13px 6px;min-height:84px;overflow:hidden;
+}
+.createChoice .luStamp{width:65px;align-self:end;margin-bottom:-13px}
+.createChoice>svg{margin-left:auto;align-self:start;flex:none}
+.createChoice b,.createChoice small{display:block}
+.createChoice b{font-size:17px;line-height:21px;letter-spacing:-.04em;font-weight:690}
+.createChoice small{font-size:13px;letter-spacing:-.01em;line-height:17px;margin-top:3px;font-weight:460}
+.createChoice[data-do=newReel]{background:#1b1d1b;color:#fff}
+.createChoice[data-do=newReel] small{color:#e2e0d9}
+.reelStamp{width:65px;flex:none;display:grid;place-items:center;transform:rotate(-10deg);color:var(--stamp)}
+.reelStamp svg{width:42px;height:42px;stroke-width:1.55}
+@container layout (max-width:365px){
+ .createChoice{gap:7px;padding-right:10px}
+ .createChoice .luStamp,.reelStamp{width:51px}
+ .createChoice b{font-size:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .luWavingArm{animation:luWave .39s ease-in-out 3 alternate;transform-origin:0 0}
+ @keyframes luWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-19deg)}}
+ .createChoice:active{scale:.98}
 }
 </style></head><body><section id="gate" aria-label="swapilu" data-mode="login" hidden>
   <div id="entry">
@@ -2349,7 +2378,7 @@ const SetupState=(()=>{
     const x=q*121,z=q*116+1,u=-138+42*q*q-8*q,v=-54+60*(z/121)**2-9*z/121;
     return 'M'+p(x,u+2)+'C'+p(x+q*7+(i%3)*1.5-2,mix(u,v,.34))+' '+p(z+q*18+1,mix(u,v,.89))+' '+p(z,v-1);
   }).join('');
-  root.luFrame=function luFrame(mood,t=0,look=0){
+  root.luFrame=function luFrame(mood,t=0,look=0,stamp=false){
     t=max(0,t);
     const success=mood==='success',peek=mood==='peek';
     if(success)t=min(t,2.2);
@@ -2415,12 +2444,14 @@ const SetupState=(()=>{
       const dy=63-raise*(150+17*sin(t*12+d)*(.8*joy+.8*air))-waving*(113+8*cos(17*t))-30*mad+stomp*12*d;
       const mx=d*(22+99*reach+39*mad),my=30-26*reach-31*mad;
       group(sx,sy);
+      if(stamp&&waving>.25)svg+='<g class="luWavingArm">';
       path('M0 0Q'+p(mx,my)+' '+p(dx,dy));
       group(dx,dy,Math.atan2(dy-my,dx-mx)/rad-90+waving*14*swish,d,1);
       if(mad>.3)dot(0,0,11,11);
       else path('M-1 -1L-14 3M0 0L-4 13M1 0L11 9','',8);
       end();
       if(waving>.25){group(dx+20,dy,-18,1,1,waving);path('M8 -19Q25 -10 14 9M18 -32Q43 -18 27 15','',5);end()}
+      if(stamp&&waving>.25)end();
       end();
     }
     if(hatLift>20){group(headX,headY-hatLift,roll);path('M-138 -14C-144 56 135 36 134 -22C135 -88 -118 -71 -138 -14Z','#DB8D00');end()}
@@ -4640,7 +4671,7 @@ async function handle(op,id,b){
  case 'blocks':modal('Blockierte Profile',data.blocks.map((r,i)=>menu('unblock','Profil '+(i+1)+' freigeben','user',r.target)).join('')||'<p>Du hast niemanden blockiert.</p>');break;
  case 'unblock':await Cloud.block(id,false);sheet.close();await refresh();break;
  case 'edit':editProfile();break;
- case 'create':modal('Was möchtest du teilen?',menu('newProject','Projekt ausschreiben','squarePen')+menu('newReel','Reel erstellen','reel')+menu('weekly','Wochencheck','calendarDays')+menu('shareMine','Tauschkarte erstellen','share'));break;
+ case 'create':modal('Was möchtest du teilen?',creationChoices());break;
  case 'newProject':go('create',null,'project');break;
  case 'newReel':go('create',null,'reel');break;
  case 'counter':go('create',id,'project');break;
@@ -6816,7 +6847,7 @@ const luStamp = (() => {
    sprite.setAttribute('width','0');
    sprite.setAttribute('height','0');
    sprite.style.position='absolute';
-   const rig=window.luFrame(mood,t,.5);
+   const rig=window.luFrame(mood,t,.5,true);
    sprite.innerHTML=rig.replace(/^<svg [^>]+? fill=/,'<defs><g id="'+id+'" fill=').replace('</svg>','</g></defs>');
    document.body.append(sprite);
    stamps.set(mood,`<span class="luStamp" aria-hidden="true"><svg viewBox="44 0 319 326"><use href="#${id}"/></svg></span>`);
@@ -6874,6 +6905,16 @@ function swapNavIcon(op,fallback){
   profile:'<circle cx="12" cy="7.5" r="4.3"/><path d="M4.6 19.9c0-3.2 3.4-5.4 7.4-5.4s7.4 2.2 7.4 5.4q0 1-1 1H5.6q-1 0-1-1Z"/>'
  };
  return strokes[op]?`<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">${strokes[op]}</svg>`:icon(fallback,24);
+}
+
+function creationChoices(){
+ const option=(op,name,desc,graphic)=>`<button ${act(op)} class="createChoice" aria-label="${name}">
+  ${graphic}<span><b>${name}</b><small>${desc}</small></span>${icon('arrowUpRight',18)}
+ </button>`;
+ return '<div class="createChoices">'+
+  option('newProject','Projekt ausschreiben','Finde den passenden Skill.',luStamp('happy'))+
+  option('newReel','Reel erstellen','Zeig, was du kannst.',`<span class="reelStamp">${swapNavIcon('reels')}</span>`)+
+  '</div>'+menu('weekly','Wochencheck','calendarDays')+menu('shareMine','Tauschkarte erstellen','share');
 }
 
 ;
