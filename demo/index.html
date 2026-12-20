@@ -1141,39 +1141,72 @@ body{min-height:100vh;min-height:100dvh}
  .passport:has(.addImage) .profileIntro p{margin-top:12px}
 }
 
-/* Profile stays in the same paper, ink and mango palette as the feed. */
-.pfProfile{padding:10px 0 32px;overflow-wrap:anywhere}
-.pfHead{display:flex;align-items:center;gap:16px}
+/* The pass uses the printed ink colour on both light and dark surfaces. */
+.pfProfile{padding:8px 0 32px;overflow-wrap:anywhere}
+.pfPass{
+  --pass-ink:#191b19;
+  --pass-padding:clamp(15px,4.8cqw,22px);
+  color:var(--pass-ink)
+}
+.pfStock,.ticket.pfTicket{
+  --pass-cut:radial-gradient(circle 9px at left var(--edge),transparent 91%,#000 100%) left/51% 100% no-repeat,
+             radial-gradient(circle 9px at right var(--edge),transparent 91%,#000 100%) right/51% 100% no-repeat;
+  -webkit-mask:var(--pass-cut);mask:var(--pass-cut)
+}
+.pfStock{
+  --edge:bottom;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:16px var(--pass-padding) var(--pass-padding);
+  border-radius:22px 22px 0 0;background:var(--mango)
+}
+.pfWatermark{position:absolute;z-index:-1;right:-9%;top:-21%;width:48%;color:#fff3ca;opacity:.29;pointer-events:none}
+.pfWatermark svg{width:100%;height:auto}
+.pfImprint{display:flex;align-items:center;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:710;font-size:11px}
+.pfImprint svg{width:88px;height:auto}
+.pfHead{display:flex;align-items:center;gap:15px;margin-top:18px}
 .pfHead>div{flex:1;min-width:0}
-.pfHead>.avatar,.pfAddAvatar{width:clamp(74px,24cqw,100px)!important;height:auto!important;aspect-ratio:1;flex:none}
-.pfAddAvatar{position:relative;display:grid;align-content:center;justify-items:center;gap:3px;border-radius:50%;font-size:14px;font-weight:600;letter-spacing:-.02em;background:var(--cream);color:#191b19}
-.pfAddAvatar span{position:absolute;bottom:0;right:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#191b19;color:var(--mango);border:3px solid var(--bg)}
-#app .pfHead h2{font-size:clamp(24px,6.6cqw,30px);line-height:1.12;letter-spacing:-.05em;font-weight:690}
-.pfHead p,.pfProfile .subline,.pfAvailability{font-size:14px;letter-spacing:-.016em;line-height:19px;color:var(--muted)}
-.pfHead p{margin-top:5px;text-wrap:pretty;hyphens:auto}
-.pfHead .pfPlace{font-weight:550;color:var(--ink)}
+.pfHead>.avatar,.pfAddAvatar,.pfMonogram{flex:none;width:clamp(62px,20cqw,90px);height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #fff3ca}
+.pfAddAvatar,.pfMonogram{position:relative;display:grid;place-items:center;letter-spacing:-.05em;background:#fff3ca;color:var(--pass-ink);font:italic clamp(24px,8cqw,34px)/1 Georgia,'Times New Roman',serif}
+.pfAddAvatar span{position:absolute;bottom:-4px;right:-4px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pass-ink);color:var(--mango);border:2px solid var(--mango)}
+.pfAddAvatar:focus-visible{outline-color:var(--pass-ink)}
+#app .pfHead h2{font-size:clamp(23px,7cqw,33px);line-height:1.07;letter-spacing:-.055em;font-weight:710;color:inherit;text-wrap:balance}
+.pfPlace,.pfProfile .subline,.pfFacts{font-size:14px;letter-spacing:-.016em;line-height:19px;color:var(--muted)}
+.pfPlace{margin-top:5px;text-wrap:pretty;hyphens:auto;font-weight:515;color:inherit}
+.ticket.pfTicket{
+  --edge:top;
+  display:grid;margin:0;padding:14px var(--pass-padding) 16px;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;align-items:start;
+  border-radius:0 0 22px 22px;color:inherit;background:#ffe5ad
+}
+.ticket.pfTicket:before{border-left:1px dashed #7f50045e}
+.ticket.pfTicket:after{content:'';position:absolute;inset:0 0 auto;border-top:1.5px dashed #7f50048c}
+.ticket.pfTicket i{width:32px;height:32px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--pass-ink);color:var(--mango)}
+.ticket.pfTicket small{font-size:13px;margin:0 0 4px;line-height:17px;font-weight:510;letter-spacing:-.016em;color:#573604}
+.ticket.pfTicket strong{font-size:16px;line-height:21px;font-weight:650;letter-spacing:-.035em;hyphens:auto}
+.ticket.pfTicket strong span{display:block}
 .pfProfile .subline{margin:14px 0 0;color:var(--success);font-weight:565}
 .pfBio,.pfAbout p,.pfViewer p{font-size:15px;line-height:22px;letter-spacing:-.014em;margin:16px 0 0;text-wrap:pretty;white-space:pre-line}
-.ticket.pfTicket{margin:16px 0 0;border-radius:16px;background:var(--soft);grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;padding:14px 18px;align-items:start}
-.ticket.pfTicket i{width:30px;height:30px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--mango);color:#191b19}
-.ticket.pfTicket small{font-size:14px;margin:0 0 4px;line-height:18px;font-weight:460;letter-spacing:-.02em}
-.ticket.pfTicket strong{font-size:16px;line-height:21px;font-weight:650;letter-spacing:-.035em;hyphens:auto}
-.pfAvailability{display:flex;align-items:center;gap:8px;margin:12px 0 0}
-.pfAvailability svg{flex:none}
+.pfFacts{display:grid;gap:6px;margin:12px 0 0}
+.pfFacts p{display:flex;gap:8px;text-wrap:pretty;hyphens:auto}
+.pfFacts svg{flex:none;margin-top:1px}
 .pfActions{margin-top:16px}
 .pfActions>.btn{width:100%}
-.pfSection{margin-top:24px}
-.pfHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:4px}
-#app .pfSection h3{font-size:21px;line-height:26px;font-weight:665;letter-spacing:-.042em}
-.pfHeading button,.pfBefore button,.pfRemove,.pfViewer a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:14px;line-height:18px;letter-spacing:-.02em;font-weight:595}
-.pfTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-auto-rows:clamp(132px,43cqw,220px)}
-.pfTiles.solo{grid-template-columns:1fr;grid-auto-rows:clamp(148px,47cqw,270px)}
-.pfTiles.lead{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);grid-auto-rows:clamp(112px,33cqw,190px)}
-.pfTiles.lead .pfTile:first-child{grid-row:span 2}
-.pfTile{display:grid;place-items:center;position:relative;isolation:isolate;border-radius:16px;color:#fff;text-align:left;background:#2c302f;overflow:hidden}
+.pfSection{margin-top:22px}
+.pfHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:6px}
+#app .pfSection h3{font-size:22px;line-height:26px;font-weight:665;letter-spacing:-.046em}
+.pfHeading button,.pfBefore button,.pfRemove,.pfViewer a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;line-height:18px;letter-spacing:-.02em;font-weight:595}
+.pfHeading button svg{width:22px;height:22px;padding:3px;border-radius:50%;background:var(--mango);color:#191b19;stroke-width:2.2}
+.pfTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pfTile{display:grid;place-items:center;position:relative;isolation:isolate;border-radius:16px;color:#fff;text-align:left;background:#2c302f;overflow:hidden;min-width:0;height:clamp(132px,43cqw,220px)}
+.pfTile.pfFeature{grid-column:1/-1;height:clamp(162px,51cqw,285px);border-radius:20px}
 .pfTile :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .28s ease}
-.pfTitle{position:absolute;inset:auto 0 0;padding:24px 12px 11px;background:linear-gradient(transparent,#131410b0 44%,#101110dc);font-size:16px;line-height:20px;letter-spacing:-.026em;font-weight:640;color:white;text-shadow:0 1px 5px #0005;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-.pfMark{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;background:#121412a8}
+.pfCaption{position:absolute;inset:auto 0 0;padding:32px 12px 12px;background:linear-gradient(transparent,#131410a8 42%,#101110de);color:#fff;text-shadow:0 1px 5px #0005}
+.pfCaption small{display:block;font-size:13px;font-weight:535;line-height:18px;margin-bottom:4px}
+.pfTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;hyphens:auto;font-size:16px;line-height:19px;letter-spacing:-.03em;font-weight:625}
+.pfFeature .pfCaption{padding:44px 16px 16px}
+.pfFeature .pfTitle{font:italic clamp(27px,8.5cqw,44px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+.pfMark{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#191b19;background:#fffdf3ef}
+.pfFeature .pfMark{top:12px;right:12px;width:34px;height:34px}
 .pfEmpty,.pfLink,.pfGroup summary{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
 .pfEmpty{background:var(--soft);padding:16px;border:0;border-radius:16px}
 :is(.pfEmpty,.pfLink,.pfGroup summary)>span{flex:1;min-width:0}
@@ -1220,14 +1253,16 @@ body{min-height:100vh;min-height:100dvh}
   .pfTile:hover :is(img,video){transform:scale(1.035)}
 }
 @container layout (max-width:365px){
-  .pfHead{gap:12px}
+  .pfHead{gap:12px;margin-top:14px}
   .ticket.pfTicket{gap:30px;padding:12px 15px}
   .ticket.pfTicket i{width:26px;height:26px}
   .ticket.pfTicket strong{font-size:15px;line-height:20px}
-  .pfTitle{padding-inline:10px;font-size:15px}
+  .pfTitle{font-size:15px}
+  .pfPlace{font-size:13px;line-height:17px}
 }
 @media(forced-colors:active){
-  .pfTile,.pfTicket,.pfPicker,.pfEmpty{border:1px solid ButtonText}
+  .pfTile,.pfPass,.pfPicker,.pfEmpty{border:1px solid ButtonText}
+  .pfWatermark{display:none}
   .pfTitle{color:CanvasText;background:Canvas}
 }
 
@@ -1596,6 +1631,173 @@ body{min-height:100vh;min-height:100dvh}
 @keyframes dimRoom{from{opacity:0}to{opacity:1}}
 @keyframes stamp{0%{scale:.8}50%{scale:1.16}100%{scale:1}}
 @media(max-width:360px){.scTicket{padding-inline:14px}.scPair span:not(.avatar){font-size:13px}.scPair{gap:4px}}
+
+/* swapilu • ink, paper and the same mango as Lu's hat. */
+:root{--ink-print:#191b19;--stamp:var(--mango);--card-edge:24px;--paper-soft:#f5f4ed}
+:root[data-tone=dark]{--paper-soft:#242721}
+#app :is(.tabs,.ib-tabs) button{font-feature-settings:"ss01" 1}
+#app .tabs{margin-bottom:10px}
+#app .tabs:has(+.luIntro){margin-bottom:4px}
+#app .tabs button.active::after,.ib .ib-tabs button[aria-current]::after{
+ height:7px;transform:rotate(-1.7deg);border-radius:100% 15% 90% 20%;
+ clip-path:polygon(0 26%,42% 0,95% 16%,100% 78%,65% 58%,19% 93%,4% 100%);
+}
+#app .tabs .filterBtn.on{color:var(--ink-print);background:var(--stamp)}
+/* A compact, personalised doorway to mutual projects. */
+.luStamp{display:inline-grid;flex:none;width:56px;aspect-ratio:1;align-self:center;pointer-events:none;transform-origin:54% 92%}
+.luStamp svg{width:100%;height:100%;display:block;overflow:visible}
+:root[data-tone=dark] .luStamp{filter:drop-shadow(0 0 1px #fffa)}
+.luIntro,.luNote,.luReason,.luPick{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-width:0}
+.luIntro{position:relative;min-height:67px;padding:2px 0 0;gap:8px;isolation:isolate}
+.luIntro .luStamp{width:67px;align-self:flex-end;margin-left:-5px}
+.luWords{min-width:0;flex:1;padding-bottom:3px}
+.luWords b,.luWords small,.luPick :is(b,small){display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.luWords b{font-size:21px;font-weight:720;letter-spacing:-.05em;line-height:1.2}
+.luWords small{color:var(--muted);font-size:14px;letter-spacing:-.025em;line-height:20px;margin-top:1px}
+.luIntro>svg{color:var(--ink);flex:none}
+.luFaces{display:flex;align-items:center;padding-left:9px}
+.luFaces .avatar{margin-left:-9px;box-shadow:0 0 0 2px var(--bg)}
+.luNote{background:var(--paper-soft);border-radius:20px;align-items:flex-end;margin:2px auto 10px;padding:12px 15px 0 7px;overflow:hidden}
+.luNote .luStamp{width:74px;align-self:flex-end}
+.luNote p,.luReason p{font-size:15px;line-height:21px;letter-spacing:-.015em;margin:0;padding:0 0 12px}
+.luPick{padding:16px 0;min-height:110px}
+.luPick+.luPick{border-top:1px solid var(--line)}
+.luPick>svg{flex:none}
+.pickPhoto{align-self:stretch;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:var(--stamp);color:var(--ink-print);position:relative;width:24%;min-height:78px}
+.pickPhoto img{position:absolute;width:100%;height:100%;object-fit:cover}
+.pickPhoto svg{width:50%;transform:rotate(-10deg)}
+.pickText{flex:1;min-width:0}
+.pickText b{font-size:20px;line-height:24px;letter-spacing:-.042em}
+.pickText small{font-weight:490;color:var(--muted);letter-spacing:-.02em}
+.pickTerms{display:block;font-size:15px;margin-top:2px;letter-spacing:-.028em;overflow-wrap:anywhere;line-height:20px}
+.pickTerms svg,.pickTime svg{vertical-align:-2px}
+.pickTime{margin-top:5px}
+.luReason{align-items:flex-end;gap:7px;border-radius:16px;background:var(--paper-soft);padding:12px 12px 0 2px;overflow:hidden;margin:2px 0 12px}
+.luReason .luStamp{width:64px;align-self:flex-end}
+#notice:not([hidden]):has(.luStamp){display:flex;gap:8px;align-items:center;overflow:hidden;padding:0 20px 0 5px}
+#notice .luStamp{width:50px;align-self:end;margin-top:2px}
+.empty>.luStamp{width:105px;margin-bottom:12px}
+
+/* Portrait, title and creator credit form one cover. */
+#app .mediaFrame.credited .postTop{
+ position:absolute;z-index:2;inset:10px 62px auto 14px;pointer-events:none;min-width:0;margin:0
+}
+.credited .postTop .who{pointer-events:auto;color:#fff;gap:9px;text-shadow:0 1px 5px #0007}
+.credited .postTop .who:focus-visible{outline-color:white!important;border-radius:8px}
+.credited .postTop .who .avatar{width:36px;height:36px;box-shadow:0 0 0 1.5px #fff}
+.credited .postTop .who b,.credited .postTop .who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.credited .postTop .who b{font-size:15px;font-weight:680;line-height:20px}
+.credited .postTop .who small{font-size:12px;line-height:16px;letter-spacing:-.01em}
+#app .post .mediaFrame :is(.cover,.typeCover){border-radius:var(--card-edge) var(--card-edge) 0 0}
+#app .post.details .mediaFrame{margin-bottom:0}
+#app .post .mediaFrame+.ticket{border-radius:0 0 var(--card-edge) var(--card-edge)}
+#app .post .credited .cover{min-height:195px;aspect-ratio:1.19}
+#app .post .credited:has(.longName) .cover{min-height:242px}
+#app .post .credited .overlay{
+ padding:16px 18px 17px;
+ background:linear-gradient(180deg,#0b0c11bf 0,#0b0c1170 46px,transparent 95px),
+ linear-gradient(0deg,#070911ce 0,#0b0c1254 33%,transparent 62%)
+}
+#app .post .coverPin{z-index:2;background:#17181961;color:white;border:1px solid #ffffff73}
+#app .typeCover+.coverPin{background:#fffc;color:var(--ink-print);border-color:#191b1919}
+#app .post .coverPin.saved{background:var(--stamp);border-color:transparent;color:var(--ink-print)}
+.post .cover .creditLine{line-height:16px;font-size:12px;letter-spacing:.105em;text-transform:uppercase;font-weight:650;margin-bottom:3px}
+.post .cover .projectName.editorial{font-family:Georgia,'Times New Roman',serif;font-style:italic;letter-spacing:-.045em;line-height:1.04;font-size:clamp(42px,13.8cqw,63px)}
+.post .ticket.swapTicket i{border-radius:50%;color:var(--stamp);background:var(--ink-print);width:36px;height:36px;justify-self:center}
+.post .ticket.swapTicket i svg{width:20px;height:22px}
+.post .ticket.swapTicket strong{font-size:clamp(16px,4.6cqw,20px);line-height:1.2;font-weight:710;letter-spacing:-.045em}
+.post .ticket.swapTicket small{font-weight:510;line-height:17px}
+.projectFoot{display:flex;gap:10px;align-items:center;margin-top:14px}
+#app .projectFoot>.postActions{flex:1;min-width:0;margin:0}
+.projectFoot>.iconBtn{height:48px;width:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
+#app .postActions [data-do=want]{flex-direction:row-reverse;gap:8px}
+#app .postActions [data-do=want] svg{color:var(--stamp);stroke-width:2.5}
+#app .postActions [data-do=want]:hover svg,:root[data-tone=dark] #app .postActions [data-do=want] svg{color:currentColor}
+.post .skillMatch{margin:4px 0}
+.post .skillMatch summary .skillLead{font-weight:650}
+.post .skillMatch .skillHint{font-size:14px}
+.post .skillMatch summary .skillLead svg{stroke-width:2}
+.post .skillMatch[open]+.postText{border:0}
+.post .skillMatch+.postText{font-size:15.5px;line-height:22px}
+#app .workPair .swapTicket{background:var(--paper-soft);color:var(--ink)}
+#app .workPair .swapTicket i{background:var(--stamp);color:var(--ink-print)}
+#app .workRow .workLink :is(img,video,.printMark){width:82px;height:83px;border-radius:18px}
+#app .workRow .workLink strong{font-size:23px;line-height:26px;overflow-wrap:anywhere}
+/* Brand mark and ticket carry through to the other work surfaces. */
+#app .filmHead h1{display:inline-flex;align-items:center;gap:7px}
+.filmMark{color:var(--stamp);width:24px;display:inline-flex}
+#app .filmSkills{color:var(--ink-print);text-shadow:none;font-weight:640;padding:0 12px}
+#app .filmSkills::before{background:var(--stamp);border-radius:10px}
+#app .filmSkills svg:first-of-type{color:var(--ink-print)}
+#app .filmLike[aria-pressed=true] svg,#app .filmLove svg,#app .filmSave.saved svg{color:var(--stamp)}
+#app .filmTime{background:var(--stamp)}
+#app .ib .ib-request .ib-ticket{
+ --ib-label:#493408;--ib-strip:var(--stamp);color:var(--ink-print);border-radius:18px;min-height:76px;
+ background:var(--stamp)
+}
+#app .ib .ib-request .ib-ticket>svg{color:var(--stamp);background:var(--ink-print);padding:7px;border-radius:50%;box-sizing:content-box}
+#app .ib .ib-request .ib-ticket strong{font-size:17px;letter-spacing:-.04em;font-weight:680}
+#app .ib .ib-request .ib-ticket small{font-size:13px;font-weight:500;line-height:17px}
+
+/* The plus is always in the same mango button. All four destinations stay named. */
+@container layout (max-width:699px){
+ #nav{--inset:7px;--paper-tint:var(--surface);background:var(--surface);width:min(440px,calc(100cqw - 24px));
+  border-radius:27px;box-shadow:0 6px 25px -6px #191b1926,0 1px 5px #191b1908;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+ #nav::before{width:min(55px,calc(var(--slot) - 5px));height:51px;border-radius:17px;
+  background:color-mix(in srgb,var(--mango) 19%,var(--surface))}
+ #nav .navlink{gap:4px;font-size:11px}
+ #nav .navlink svg{width:23px;height:23px;stroke-width:1.75}
+ #nav .navlink.inSection{color:var(--ink)}
+ #nav .navlink.inSection svg{transform:none;stroke-width:2.25}
+ #nav .navlink .navText,#nav .navlink.inSection .navText{
+  position:static;transform:none;opacity:1;font-size:11px;font-weight:530;line-height:12px;transition:none}
+ #nav .navlink.inSection .navText{font-weight:730}
+ #nav .navPlus>span{display:grid;place-items:center;position:relative;
+  width:clamp(43px,12cqw,50px);height:clamp(43px,12cqw,50px);border-radius:16px;
+  background:var(--stamp);color:var(--ink-print);transform:rotate(-6deg)}
+ #nav .navPlus>span>svg,#nav .navPlus.inSection>span>svg{width:27px;height:27px;stroke-width:2.5;transform:rotate(6deg)}
+ #nav .navPlus em,#nav .navPlus.inSection em{display:none}
+ #nav:has(.navPlus.inSection)::before{opacity:0}
+ #nav .navPlus.inSection>span{transform:none;background:var(--ink-print);color:var(--stamp)}
+ #nav .navPlus.inSection>span>svg{transform:none}
+ #nav .navlink sup,#nav .navlink.inSection sup{top:3px;left:calc(50% + 6px);transform:none}
+ #app:not(.thread) #content{padding-bottom:18px}
+ #app.cinemaMode #content{padding-bottom:0}
+}
+@container layout (max-width:355px){
+ .luIntro .luStamp{width:57px}
+ .luIntro .luFaces .avatar{width:26px;height:26px}
+ .luIntro .luFaces .avatar:nth-child(n+3){display:none}
+ .luIntro .luWords small{font-size:13px}
+ .luIntro .luWords b{font-size:19px}
+ #app .post .ticket.swapTicket{padding-inline:15px;gap:7px}
+ #app .post .ticket.swapTicket small{font-size:12px}
+ #app .post .ticket.swapTicket i{width:31px;height:31px}
+ #app .post .ticket.swapTicket i svg{width:17px;height:18px}
+ #app .post .credited .overlay{padding:12px 14px}
+ .post .cover .projectName.editorial{font-size:42px}
+ .post .skillMatch :is(.skillLead,.skillHint){font-size:13px}
+ #app .workRow .workLink :is(img,video,.printMark){width:66px;height:68px}
+ #app .workRow .workLink strong{font-size:20px;line-height:23px}
+}
+@media (max-height:700px){
+ .luIntro{min-height:54px}
+ .luIntro .luStamp{width:54px}
+ #app .post .credited .cover{min-height:184px}
+ #app .post .credited:has(.longName) .cover{min-height:220px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .luIntro .luStamp{animation:luHello .65s .08s cubic-bezier(.27,.75,.44,1) both}
+ .luNote .luStamp,.luReason .luStamp,#notice .luStamp{animation:luHello .4s ease-out both}
+ #nav .navPlus>span,.post .ticket.swapTicket i{transition:transform .26s ease}
+ .coverPin.saved svg{animation:reel-pop .24s ease-out}
+ .luIntro:active .luStamp,.post .mediaFrame:active+.swapTicket i{transform:rotate(-12deg)}
+ @keyframes luHello{0%{transform:translateY(4px) rotate(12deg) scale(.93)}50%{transform:translateY(-2px) rotate(-8deg)}80%{transform:rotate(3deg)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+ #nav:before,#nav .navlink,#nav .navlink svg{transition:none}
+}
 </style></head><body><section id="gate" aria-label="swapilu" data-mode="login" hidden>
   <div id="entry">
     <div class="mast"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="350" height="196" viewBox="0 0 350 196"><defs><clipPath id="cardCut"><rect width="350" height="196" rx="26"/></clipPath></defs><g clip-path="url(#cardCut)"><path fill="#FFE5AD" d="M0 0h350v196H0z"/><path class="sweep" d="M-25 173Q38 141 109 160T236 157Q307 120 368 135V214H-25Z" fill="#FFD47C"/><g transform="translate(20 19) scale(0.29333333333333333) translate(3 11)"><g transform="translate(-10 -18) scale(.090)"><path fill="#191B19" d="M550 239 C581 174 640 130 713 129 C824 128 913 231 890 339 Q888 350 878 350 C701 361 524 451 503 568 C496 611 520 645 554 675 C606 719 564 777 490 805 C431 827 355 835 303 817 C219 788 154 689 170 591 C180 525 226 474 282 447 C245 358 285 280 361 235 C418 200 497 201 550 239 Z"/><path fill="#191B19" d="M696 620 C666 586 690 542 729 510 C807 446 939 416 1016 465 C1099 519 1116 669 1025 737 C1087 823 1069 926 982 994 C916 1045 820 1059 753 996 C720 1075 637 1131 544 1131 C424 1131 308 1014 356 922 Q360 913 369 914 C535 927 724 877 756 756 C776 681 716 643 696 620 Z"/></g><g transform="translate(109 20)"><g fill="#191B19" fill-rule="evenodd"><path transform="translate(0 0)" d="M1 34H15C15.6 38 18.5 40 24 40C28.7 40 31 38.5 31 36C31 33.2 27.1 32.5 19 31C8 28.9 2.5 25.5 2.5 15.6C2.5 5.2 11-1 24-1C36-1 44.6 5.1 45.1 15.2H30.8C30.2 11.9 27.8 10 23.4 10C19 10 16.9 11.5 16.9 13.9C16.9 16.1 19.3 17.4 27.5 18.8C40.7 21.3 45.8 25.2 45.8 34.2C45.8 44.9 37 51 23.5 51C9.7 51 1.8 44.8 1 34Z"/><path transform="translate(45.8 0)" d="M0 0H15.9L23.7 30L32.1 0H45.5L54.2 30L62 0H77.5L61.8 50H47.2L38.5 21.8L30.1 50H15.5Z"/><path transform="translate(122.5 0)" d="M39.3 0H54V50H39.3V44.6C35.7 48.8 30.4 51 24.3 51C10.8 51 1 40.1 1 25S10.8-1 24.3-1C30.7-1 35.8 1.4 39.3 5.4ZM16.3 25C16.3 32.5 21 37.5 27.8 37.5S39.4 32.5 39.4 25S34.6 12.5 27.8 12.5S16.3 17.5 16.3 25Z"/><path transform="translate(182.5 0)" d="M0 0H14.7V5.4C18.2 1.4 23.3-1 29.7-1C43.2-1 53 9.9 53 25S43.2 51 29.7 51C23.6 51 18.5 48.8 15 44.8V67H0ZM14.6 25C14.6 32.5 19.4 37.5 26.2 37.5S37.7 32.5 37.7 25S33 12.5 26.2 12.5S14.6 17.5 14.6 25Z"/><path transform="translate(240 0)" d="M0 0H15V50H0ZM.6-12.5L2-15.6C3.6-19.2 6.4-21 10.1-21C15.1-21 18.4-16.8 16.3-12.2L15-9.3C13.5-6 10.6-4.3 6.9-4.3C1.7-4.3-1.6-7.9.6-12.5Z"/><path transform="translate(261.3 0)" d="M0-19H15V50H0Z"/><path transform="translate(282.3 0)" d="M0 0H15V27C15 34 17.8 37.3 23.8 37.3C30.1 37.3 34.3 33.2 34.3 26V0H49.3V50H34.6V44.3C31 48.8 25.9 51 19 51C7.2 51 0 43.4 0 30.2Z"/></g></g></g><path d="M21 168 Q61 160 133 164 Q137 165 135 167 Q80 166 53 169 L28 172 Q22 173 21 168Z" fill="#FFB000"/><path d="M91 170Q110 168 124 169" fill="none" stroke="#FFB000" stroke-width="2.1" stroke-linecap="round"/><path fill="#191B19" transform="translate(21 129)" d="M1.76 -18.21L1.76 0L5.76 0L5.76 -18.21ZM16.69 -8.54L20.23 -8.54Q20.15 -9.82 19.62 -10.75Q19.08 -11.68 18.23 -12.3Q17.37 -12.93 16.29 -13.23Q15.21 -13.54 14.03 -13.54Q12.43 -13.54 11.18 -13.01Q9.93 -12.47 9.06 -11.51Q8.19 -10.56 7.75 -9.24Q7.3 -7.93 7.3 -6.4Q7.3 -4.92 7.79 -3.68Q8.27 -2.45 9.14 -1.56Q10 -0.66 11.24 -0.17Q12.48 0.33 13.96 0.33Q16.58 0.33 18.27 -1.05Q19.95 -2.42 20.31 -5.05L16.81 -5.05Q16.63 -3.83 15.93 -3.1Q15.23 -2.37 13.93 -2.37Q13.09 -2.37 12.5 -2.75Q11.92 -3.14 11.57 -3.74Q11.23 -4.34 11.08 -5.07Q10.92 -5.81 10.92 -6.53Q10.92 -7.27 11.08 -8.02Q11.23 -8.77 11.6 -9.4Q11.97 -10.02 12.55 -10.42Q13.14 -10.81 14.01 -10.81Q16.33 -10.81 16.69 -8.54ZM21.16 -18.21L21.16 0L24.78 0L24.78 -6.91Q24.78 -8.92 25.44 -9.8Q26.1 -10.68 27.58 -10.68Q28.88 -10.68 29.39 -9.88Q29.9 -9.08 29.9 -7.45L29.9 0L33.52 0L33.52 -8.11Q33.52 -9.33 33.31 -10.34Q33.09 -11.35 32.56 -12.05Q32.02 -12.75 31.09 -13.15Q30.16 -13.54 28.7 -13.54Q27.68 -13.54 26.61 -13.02Q25.54 -12.5 24.85 -11.35L24.78 -11.35L24.78 -18.21ZM41.78 -10.76L41.78 0L45.4 0L45.4 -10.76L47.9 -10.76L47.9 -13.18L45.4 -13.18L45.4 -13.97Q45.4 -14.79 45.72 -15.13Q46.04 -15.48 46.78 -15.48Q47.46 -15.48 48.1 -15.4L48.1 -18.11Q47.64 -18.13 47.16 -18.17Q46.67 -18.21 46.19 -18.21Q43.97 -18.21 42.87 -17.08Q41.78 -15.96 41.78 -14.2L41.78 -13.18L39.61 -13.18L39.61 -10.76ZM50.12 -18.21L50.12 -15.22L53.57 -15.22L53.57 -18.21ZM55.38 -18.21L55.38 -15.22L58.82 -15.22L58.82 -18.21ZM60.66 0L60.66 -13.18L57.04 -13.18L57.04 -6.27Q57.04 -4.26 56.37 -3.38Q55.71 -2.5 54.23 -2.5Q52.93 -2.5 52.42 -3.3Q51.91 -4.11 51.91 -5.74L51.91 -13.18L48.29 -13.18L48.29 -5.07Q48.29 -3.85 48.51 -2.84Q48.72 -1.84 49.26 -1.13Q49.79 -0.43 50.72 -0.05Q51.65 0.33 53.11 0.33Q54.26 0.33 55.35 -0.18Q56.45 -0.69 57.14 -1.84L57.21 -1.84L57.21 0ZM62.22 -13.18L62.22 0L65.84 0L65.84 -5.94Q65.84 -6.83 66.02 -7.6Q66.2 -8.36 66.62 -8.94Q67.04 -9.51 67.73 -9.84Q68.42 -10.17 69.41 -10.17Q69.74 -10.17 70.1 -10.14Q70.46 -10.1 70.71 -10.05L70.71 -13.41Q70.28 -13.54 69.92 -13.54Q69.23 -13.54 68.6 -13.34Q67.96 -13.13 67.4 -12.76Q66.84 -12.39 66.4 -11.87Q65.97 -11.35 65.71 -10.74L65.66 -10.74L65.66 -13.18ZM86.21 -6.63Q86.21 -5.81 86.05 -5.05Q85.9 -4.28 85.54 -3.68Q85.19 -3.09 84.59 -2.73Q83.99 -2.37 83.1 -2.37Q82.25 -2.37 81.66 -2.74Q81.06 -3.11 80.66 -3.71Q80.27 -4.31 80.09 -5.07Q79.91 -5.84 79.91 -6.6Q79.91 -7.42 80.07 -8.17Q80.24 -8.92 80.61 -9.51Q80.98 -10.1 81.59 -10.46Q82.2 -10.81 83.1 -10.81Q83.99 -10.81 84.58 -10.46Q85.16 -10.1 85.53 -9.52Q85.9 -8.95 86.05 -8.2Q86.21 -7.45 86.21 -6.63ZM86.26 -1.68L86.26 0L89.7 0L89.7 -18.21L86.08 -18.21L86.08 -11.58L86.03 -11.58Q85.42 -12.55 84.36 -13.04Q83.3 -13.54 82.13 -13.54Q80.67 -13.54 79.58 -12.97Q78.48 -12.39 77.75 -11.45Q77.03 -10.51 76.66 -9.27Q76.29 -8.03 76.29 -6.71Q76.29 -5.33 76.66 -4.05Q77.03 -2.78 77.75 -1.8Q78.48 -0.82 79.6 -0.24Q80.72 0.33 82.2 0.33Q83.5 0.33 84.54 -0.14Q85.57 -0.61 86.21 -1.68ZM94.96 -15.22L94.96 -18.21L91.34 -18.21L91.34 -15.22ZM91.34 -13.18L91.34 0L94.96 0L94.96 -13.18ZM105.6 -8.54L109.15 -8.54Q109.07 -9.82 108.54 -10.75Q108 -11.68 107.15 -12.3Q106.29 -12.93 105.21 -13.23Q104.13 -13.54 102.95 -13.54Q101.35 -13.54 100.1 -13.01Q98.85 -12.47 97.98 -11.51Q97.11 -10.56 96.67 -9.24Q96.22 -7.93 96.22 -6.4Q96.22 -4.92 96.7 -3.68Q97.19 -2.45 98.06 -1.56Q98.92 -0.66 100.16 -0.17Q101.4 0.33 102.88 0.33Q105.5 0.33 107.19 -1.05Q108.87 -2.42 109.23 -5.05L105.73 -5.05Q105.55 -3.83 104.85 -3.1Q104.15 -2.37 102.85 -2.37Q102.01 -2.37 101.42 -2.75Q100.84 -3.14 100.49 -3.74Q100.15 -4.34 99.99 -5.07Q99.84 -5.81 99.84 -6.53Q99.84 -7.27 99.99 -8.02Q100.15 -8.77 100.52 -9.4Q100.89 -10.02 101.47 -10.42Q102.06 -10.81 102.93 -10.81Q105.25 -10.81 105.6 -8.54ZM110.08 -18.21L110.08 0L113.7 0L113.7 -6.91Q113.7 -8.92 114.36 -9.8Q115.02 -10.68 116.5 -10.68Q117.8 -10.68 118.31 -9.88Q118.82 -9.08 118.82 -7.45L118.82 0L122.44 0L122.44 -8.11Q122.44 -9.33 122.23 -10.34Q122.01 -11.35 121.47 -12.05Q120.94 -12.75 120.01 -13.15Q119.08 -13.54 117.62 -13.54Q116.6 -13.54 115.53 -13.02Q114.46 -12.5 113.77 -11.35L113.7 -11.35L113.7 -18.21ZM124.16 -3.93L124.16 0L128.16 0L128.16 -3.93Z"/><path fill="#191B19" transform="translate(21 157)" d="M5.76 -3.37L5.76 -14.84L8.62 -14.84Q10.1 -14.84 11.11 -14.42Q12.11 -14 12.72 -13.21Q13.34 -12.42 13.6 -11.31Q13.87 -10.2 13.87 -8.82Q13.87 -7.32 13.49 -6.27Q13.11 -5.23 12.47 -4.58Q11.83 -3.93 11.02 -3.65Q10.2 -3.37 9.33 -3.37ZM1.76 -18.21L1.76 0L9.61 0Q11.7 0 13.25 -0.7Q14.79 -1.4 15.82 -2.63Q16.86 -3.85 17.37 -5.53Q17.88 -7.22 17.88 -9.21Q17.88 -11.48 17.25 -13.16Q16.63 -14.84 15.52 -15.96Q14.41 -17.08 12.89 -17.65Q11.37 -18.21 9.61 -18.21ZM31.45 0L31.45 -13.18L27.83 -13.18L27.83 -6.27Q27.83 -4.26 27.17 -3.38Q26.5 -2.5 25.02 -2.5Q23.72 -2.5 23.21 -3.3Q22.7 -4.11 22.7 -5.74L22.7 -13.18L19.08 -13.18L19.08 -5.07Q19.08 -3.85 19.3 -2.84Q19.52 -1.84 20.05 -1.13Q20.59 -0.43 21.52 -0.05Q22.45 0.33 23.9 0.33Q25.05 0.33 26.15 -0.18Q27.24 -0.69 27.93 -1.84L28.01 -1.84L28.01 0ZM39.7 -10.76L39.7 0L43.32 0L43.32 -10.76L45.82 -10.76L45.82 -13.18L43.32 -13.18L43.32 -13.97Q43.32 -14.79 43.64 -15.13Q43.96 -15.48 44.7 -15.48Q45.39 -15.48 46.03 -15.4L46.03 -18.11Q45.57 -18.13 45.08 -18.17Q44.6 -18.21 44.11 -18.21Q41.9 -18.21 40.8 -17.08Q39.7 -15.96 39.7 -14.2L39.7 -13.18L37.54 -13.18L37.54 -10.76ZM48.05 -18.21L48.05 -15.22L51.49 -15.22L51.49 -18.21ZM53.3 -18.21L53.3 -15.22L56.75 -15.22L56.75 -18.21ZM58.58 0L58.58 -13.18L54.96 -13.18L54.96 -6.27Q54.96 -4.26 54.3 -3.38Q53.63 -2.5 52.16 -2.5Q50.86 -2.5 50.35 -3.3Q49.84 -4.11 49.84 -5.74L49.84 -13.18L46.21 -13.18L46.21 -5.07Q46.21 -3.85 46.43 -2.84Q46.65 -1.84 47.18 -1.13Q47.72 -0.43 48.65 -0.05Q49.58 0.33 51.03 0.33Q52.18 0.33 53.28 -0.18Q54.37 -0.69 55.06 -1.84L55.14 -1.84L55.14 0ZM60.15 -13.18L60.15 0L63.77 0L63.77 -5.94Q63.77 -6.83 63.95 -7.6Q64.12 -8.36 64.54 -8.94Q64.97 -9.51 65.65 -9.84Q66.34 -10.17 67.34 -10.17Q67.67 -10.17 68.03 -10.14Q68.38 -10.1 68.64 -10.05L68.64 -13.41Q68.2 -13.54 67.85 -13.54Q67.16 -13.54 66.52 -13.34Q65.88 -13.13 65.32 -12.76Q64.76 -12.39 64.33 -11.87Q63.89 -11.35 63.64 -10.74L63.59 -10.74L63.59 -13.18ZM74.88 -13.18L74.88 0L78.5 0L78.5 -7.65Q78.5 -8.62 78.78 -9.22Q79.06 -9.82 79.45 -10.14Q79.85 -10.46 80.27 -10.57Q80.69 -10.68 80.95 -10.68Q81.81 -10.68 82.26 -10.39Q82.71 -10.1 82.9 -9.61Q83.09 -9.13 83.11 -8.56Q83.14 -7.98 83.14 -7.4L83.14 0L86.76 0L86.76 -7.34Q86.76 -7.96 86.85 -8.56Q86.94 -9.15 87.21 -9.63Q87.47 -10.1 87.95 -10.39Q88.42 -10.68 89.18 -10.68Q89.95 -10.68 90.39 -10.43Q90.84 -10.17 91.07 -9.74Q91.3 -9.31 91.35 -8.72Q91.4 -8.13 91.4 -7.47L91.4 0L95.02 0L95.02 -8.82Q95.02 -10.1 94.66 -11Q94.31 -11.91 93.67 -12.47Q93.03 -13.03 92.14 -13.29Q91.25 -13.54 90.2 -13.54Q88.82 -13.54 87.82 -12.88Q86.81 -12.21 86.22 -11.35Q85.69 -12.57 84.66 -13.06Q83.62 -13.54 82.37 -13.54Q81.07 -13.54 80.07 -12.98Q79.06 -12.42 78.34 -11.4L78.29 -11.4L78.29 -13.18ZM100.41 -15.22L100.41 -18.21L96.79 -18.21L96.79 -15.22ZM96.79 -13.18L96.79 0L100.41 0L100.41 -13.18ZM111.05 -8.54L114.6 -8.54Q114.52 -9.82 113.98 -10.75Q113.45 -11.68 112.6 -12.3Q111.74 -12.93 110.66 -13.23Q109.57 -13.54 108.4 -13.54Q106.79 -13.54 105.54 -13.01Q104.29 -12.47 103.43 -11.51Q102.56 -10.56 102.11 -9.24Q101.67 -7.93 101.67 -6.4Q101.67 -4.92 102.15 -3.68Q102.64 -2.45 103.5 -1.56Q104.37 -0.66 105.61 -0.17Q106.84 0.33 108.32 0.33Q110.95 0.33 112.63 -1.05Q114.32 -2.42 114.67 -5.05L111.18 -5.05Q111 -3.83 110.3 -3.1Q109.6 -2.37 108.3 -2.37Q107.46 -2.37 106.87 -2.75Q106.28 -3.14 105.94 -3.74Q105.6 -4.34 105.44 -5.07Q105.29 -5.81 105.29 -6.53Q105.29 -7.27 105.44 -8.02Q105.6 -8.77 105.97 -9.4Q106.33 -10.02 106.92 -10.42Q107.51 -10.81 108.37 -10.81Q110.7 -10.81 111.05 -8.54ZM115.52 -18.21L115.52 0L119.14 0L119.14 -6.91Q119.14 -8.92 119.81 -9.8Q120.47 -10.68 121.95 -10.68Q123.25 -10.68 123.76 -9.88Q124.27 -9.08 124.27 -7.45L124.27 0L127.89 0L127.89 -8.11Q127.89 -9.33 127.67 -10.34Q127.46 -11.35 126.92 -12.05Q126.39 -12.75 125.46 -13.15Q124.53 -13.54 123.07 -13.54Q122.05 -13.54 120.98 -13.02Q119.91 -12.5 119.22 -11.35L119.14 -11.35L119.14 -18.21ZM129.61 -3.93L129.61 0L133.61 0L133.61 -3.93Z"/></g></svg>
@@ -4208,7 +4410,9 @@ const who=(p,sub)=>p?`<button ${act('profile',p.id)} class="who">${avatar(p)}<sp
 const share=(o,done=false)=>{sheet.close();SwapCard.open({give:o?.title||self().offer_text||self().skills[0],need:o?.wanted||self().need_text||self().needs[0],done})};
 const noticeNode=byId('notice');
 function toast(text){
- const node=noticeNode;(document.querySelector('dialog[open]')||document.body).append(node);node.textContent=text;node.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{node.hidden=true;document.body.append(node)},3400)
+ const node=noticeNode;(document.querySelector('dialog[open]')||document.body).append(node);node.textContent=text;
+ if(/^(Gemerkt|Suche gespeichert|Profil gespeichert|Link kopiert|Anfrage gesendet|Swap vorgeschlagen)$/.test(text))node.insertAdjacentHTML('afterbegin',luStamp('happy'));
+ node.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{node.hidden=true;document.body.append(node)},3400)
 }
 async function run(fn,b){if(b?.disabled)return;if(b)b.disabled=true;try{return await fn()}catch(e){toast(e.message||'Das hat nicht geklappt. Versuch es erneut.')}finally{if(b)b.disabled=false}}
 function modal(title,body){if(sheet.contains(byId('notice')))document.body.append(byId('notice'));sheet.innerHTML=`<div class="spread sheetHead"><h2 id="sheetTitle">${esc(title)}</h2>${ib('close','Schließen','x')}</div>${body}`;if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
@@ -4256,7 +4460,7 @@ function updateNavigation(page,count){
   const destinations=[...mobileDestinations,['saved','Gemerkt','bookmark','navExtra'],['settings','Einstellungen','settings','navExtra navTail']];
   nav.innerHTML=`<button class="railLogo" ${act('feed')}>${artAssets.logo}</button>`+destinations.map(([op,text,glyph,cls=''])=>
    `<button ${act(op)} class="navlink ${cls}" aria-label="${text}">
-    ${op==='create'?`<span>${icon(glyph,27)}</span><em>${text}</em>`:icon(glyph,24)+'<span class="navText">'+text+'</span>'}
+    ${op==='create'?`<span>${icon(glyph,27)}</span><em>${text}</em>`:swapNavIcon(op,glyph)+'<span class="navText">'+text+'</span>'}
     ${op==='inbox'?'<sup hidden aria-hidden="true"></sup>':''}
    </button>`).join('');
   nav.style.setProperty('--tab-count',mobileDestinations.length);
@@ -4317,11 +4521,11 @@ function reelBlock(){
 function swapFor(o){return data.swaps.find(s=>(s.mine===o.id||s.theirs===o.id)&&['active','pending'].includes(s.status))}
 function actions(o,simple=false){
  const own=o.owner_id===uid,sw=swapFor(o)||connectionTo(o.owner_id,'pending');
- const primary=own?btn('share','Tauschkarte erstellen',o.id,'primary','share'):sw?btn('openSwap',sw.status==='active'?'Chat öffnen':sw.sender===uid?'Anfrage ansehen':'Anfrage beantworten',sw.id,'secondary','chat'):o.active?btn('want','Swap vorschlagen',o.id,'primary'):'<span class="muted grow">Pausiert</span>';
+ const primary=own?btn('share','Tauschkarte erstellen',o.id,'primary','share'):sw?btn('openSwap',sw.status==='active'?'Chat öffnen':sw.sender===uid?'Anfrage ansehen':'Anfrage beantworten',sw.id,'secondary','chat'):o.active?btn('want','Swap vorschlagen',o.id,'primary','arrowUpRight'):'<span class="muted grow">Pausiert</span>';
  if(simple)return `<div class="postActions">${primary}</div>`;
  return `<div class="postActions">${primary}${own?'':ib('pin',saved(o.id)?'Nicht mehr merken':'Merken','bookmark',o.id,saved(o.id)?'saved':'')}${ib('offerMenu','Weitere Aktionen','more',o.id)}</div>`
 }
-function empty(title,desc,action='',art=''){return `<div class="empty">${art}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${action}</div>`}
+function empty(title,desc,action='',art=''){return `<div class="empty">${art||luStamp('peek')}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${action}</div>`}
 function score(o){return discoveryScore(o)}
 function feed(){
  const {page,tab}=route,q=SetupState.norm(route.query),pins=page==='saved',people=tab==='people';
@@ -4336,7 +4540,8 @@ function feed(){
  else body=empty('Dein erster Swap','Woran arbeitest du gerade? Zeig, was du kannst und wobei du Unterstützung suchst.',mine().length?btn('shareMine','Tauschkarte erstellen'):btn('create','Projekt erstellen'),setupLu(3,4.52))+`<div class="stack">${mine().map(mini).join('')}${btn('newReel','Reel erstellen','','secondary','reel')}</div>`;
  }else if(people)body=list.map(p=>talentEntry(p,ctx)).join('');
  else body=list.map((o,i)=>post(o,false,ctx)+(i===0&&!pins&&!q&&tab==='forYou'?`<div class="mobileReels">${reelBlock()}</div>`:'')).join('');
- root.innerHTML=tabs+contextsBar(list.length)+(!pins&&(onlyFits||mode||direction)?`<button class="chip" ${act('reset')}>${[dirNames[direction],modeText[mode],onlyFits?'Passende Skills':''].filter(Boolean).join(' · ')} ${icon('x',16)}</button>`:'')+body;
+ const welcome=tab==='forYou'&&!q&&!pins&&!route.search&&!mode&&!onlyFits&&!direction&&list.length?luIntro(list,ctx):'';
+ root.innerHTML=tabs+welcome+contextsBar(list.length)+(!pins&&(onlyFits||mode||direction)?`<button class="chip" ${act('reset')}>${[dirNames[direction],modeText[mode],onlyFits?'Passende Skills':''].filter(Boolean).join(' · ')} ${icon('x',16)}</button>`:'')+body;
 }
 function settings(){
  const n=window.Notification&&Notification.permission==='granted'&&pref('notify.'+uid)==='yes';
@@ -4400,6 +4605,7 @@ async function handle(op,id,b){
  case 'query':{const x=unpackSearch(id);route.scope=x.scope;route.team=x.team;route.query=x.q;route.tab=x.tab;direction=x.d;mode=x.m;onlyFits=x.f;render();break}
  case 'saveQuery':if(!route.query.trim())return toast('Gib zuerst einen Suchbegriff ein.');const packed=packSearch();if(packed.length>80)return toast('Kürze die Suche mit Filtern auf 71 Zeichen.');await Cloud.saveSearch(packed);await refresh();toast('Suche gespeichert');break;
  case 'unquery':await Cloud.removeSearch(id);await refresh();break;
+ case 'luPicks':showLuPicks();break;
  case 'filter':controls();break;
  case 'apply':direction=byId('directions').value;mode=byId('modes').value;onlyFits=byId('fits').checked;sheet.close();if(direction&&!route.search){route.search=true;render();byId('find').querySelector('input')?.focus()}else renderBody();break;
  case 'reset':route.scope='';route.team=false;direction='';mode='';onlyFits=false;sheet.close();renderBody();break;
@@ -4577,7 +4783,7 @@ const titleOf=o=>o.project||o.title;
 function exchangeTicket(o,detail=false){
  const own=o.owner_id===uid;
  const left=own?o.title:o.wanted, right=own?o.wanted:o.title;
- return `<div class="ticket swapTicket"><div><small>${own?'Du bietest':'Du übernimmst'}</small><strong>${esc(left)}</strong></div><i>${detail?artAssets.symbol:icon('swap',22)}</i><div><small>${own?'Du suchst':'Du bekommst'}</small><strong>${esc(right)}</strong></div></div>`;
+ return `<div class="ticket swapTicket"><div><small>${own?'Du bietest':'Du übernimmst'}</small><strong>${esc(left)}</strong></div><i>${artAssets.symbol}</i><div><small>${own?'Du suchst':'Du bekommst'}</small><strong>${esc(right)}</strong></div></div>`;
 }
 function stageLabel(o){
  return [contextFor(o)==='open'?'':topics[contextFor(o)],discoveryOpen(o)?'Offen für ein Team':''].filter(Boolean).join(' · ');
@@ -4599,16 +4805,17 @@ function post(o,detail=false,ctx=discoveryContext()){
  const p=ctx.people.get(o.owner_id),own=o.owner_id===uid,project=esc(titleOf(o)),cat=esc(detail?stageLabel(o):o.category||label(o.gives));
  const art=o.project?.length<=14&&/film|kino|theater|tanz|literatur|musik|konzert|gedicht|bühne|ausstellung|doku|festival|choreografi|kultur/i.test([o.gives,o.category,o.project].join(' '));
  const credit=detail?discoveryByline(p):[p?.city,modeText[o.mode]].filter(Boolean).join(' · ');
- const byline=`<div class="spread postTop">${who(p,credit)}${detail?ib('pin',saved(o.id)?'Nicht mehr merken':'Merken','bookmark',o.id,saved(o.id)?'saved':''):ib('offerMenu','Weitere Aktionen','more',o.id)}</div>`;
+ const overlayAuthor=!detail&&!!o.mediaUrl;
+ const byline=`<div class="spread postTop">${who(p,credit)}${detail?ib('pin',saved(o.id)?'Nicht mehr merken':'Merken','bookmark',o.id,saved(o.id)?'saved':''):overlayAuthor?'':ib('offerMenu','Weitere Aktionen','more',o.id)}</div>`;
  const title=`<span class="projectName ${art?'editorial':''} ${titleOf(o).length>14?'longName':''}">${project}</span>`;
  const picture=o.reel?`<video muted playsinline preload="${o.posterUrl?'none':'metadata'}" poster="${esc(o.posterUrl)}" src="${esc(o.mediaUrl)}#t=0.1"></video><span class="coverPlay">${icon('play')}</span>`:`<img src="${esc(o.mediaUrl)}" loading="lazy" decoding="async" alt="">`;
  const visual=o.mediaUrl?`${picture}<span class="overlay"><span class="creditLine">${cat}</span>${title}</span>`:`<span class="eyebrow">${cat}</span><strong>${project}</strong>`;
  const tag=detail&&(!o.reel||!o.active)?'div':'button';
  const pin=detail||own?'':ib('pin',saved(o.id)?'Nicht mehr merken':'Merken','bookmark',o.id,'coverPin '+(saved(o.id)?'saved':''));
- const media=`<div class="mediaFrame"><${tag} class="${o.mediaUrl?'cover':'typeCover'}" ${tag==='button'?act(o.reel&&o.active?'reels':'offer',o.id)+' aria-label="'+project+' öffnen"':''}>${visual}</${tag}>${pin}</div>`;
+ const media=`<div class="mediaFrame${overlayAuthor?' credited':''}">${overlayAuthor?byline:''}<${tag} class="${o.mediaUrl?'cover':'typeCover'}" ${tag==='button'?act(o.reel&&o.active?'reels':'offer',o.id)+' aria-label="'+project+' öffnen"':''}>${visual}</${tag}>${pin}</div>`;
  const copy=o.description?`<p class="postText">${esc(o.description)}</p>`:'';
  const match=discoveryWhy(o,detail,ctx);
- if(!detail)return `<article class="post cleanPost" data-context="${contextFor(o)}">${byline}${media}${exchangeTicket(o)}${match}${copy}${discoveryTeam(o)}${actions(o,true)}</article>`;
+ if(!detail)return `<article class="post cleanPost" data-context="${contextFor(o)}">${overlayAuthor?'':byline}${media}${exchangeTicket(o)}${match}${copy}${discoveryTeam(o)}<div class="projectFoot">${actions(o,true)}${overlayAuthor?ib('offerMenu','Weitere Aktionen','more',o.id):''}</div></article>`;
  return `<article class="post details" data-context="${contextFor(o)}">${media}${exchangeTicket(o)}${byline}
  ${o.description?`<p class="detailDescription">${esc(o.description)}</p>`:''}
  ${o.goal?`<div class="weekTarget">${icon('calendarDays',18)}<div><strong>Diese Woche</strong><p>${esc(o.goal)}</p></div></div>`:''}
@@ -4734,7 +4941,7 @@ function renderFilm(){
  const expandable=description!==short;
  root.innerHTML=`<section class="cinema film" aria-label="Reels">
   <header class="filmHead">
-   <h1>Reels</h1><span class="filmIndex" aria-live="polite">${index+1} / ${count}</span>
+   <h1>${typeof artAssets==='undefined'?'':'<span class="filmMark">'+artAssets.symbol+'</span>'}Reels</h1><span class="filmIndex" aria-live="polite">${index+1} / ${count}</span>
    <button type="button" class="chip filmLatest" hidden>Neues Reel</button>
    <button type="button" class="iconBtn filmMute" aria-label="${sound()}">${icon(filmMuted?'volumeX':'volume-2',22)}</button>
    ${ib('newReel','Reel erstellen','camera')}
@@ -5427,6 +5634,7 @@ const {portfolioView,showPortfolioWork} = (() => {
   const videoTypes=['video/mp4','video/quicktime','video/webm'];
   const isVideo=w=>!!w.reel || /\.(mp4|mov|webm)$/i.test(w.media || '') || w.mediaUrl?.endsWith('.mp4') || w.mediaUrl?.startsWith('data:video/');
   const firstName=p=>p.display_name?.trim().split(/\s+/)[0]||'das Mitglied';
+  const imprint=typeof artAssets==='undefined'?{symbol:'',black:'swapilu'}:artAssets;
 
   function website(raw){
     const value=raw?.trim();
@@ -5438,26 +5646,37 @@ const {portfolioView,showPortfolioWork} = (() => {
     }catch{return null}
   }
   function person(p,own){
-    const photo=own&&!p.avatarUrl
-      ?`<button class="pfAddAvatar" ${act('edit')} aria-label="Profilfoto im Profil ergänzen">${icon('camera',26)}Foto<span>${icon('plus',17)}</span></button>`
-      :avatar(p,92);
+    const name=p.display_name?.trim()||'Mitglied';
+    const names=name.split(/\s+/);
+    const initials=[names[0],names.length>1?names.at(-1):''].map(s=>Array.from(s)[0]).join('').toLocaleUpperCase('de');
+    const photo=p.avatarUrl?avatar(p,92):own
+      ?`<button class="pfAddAvatar" ${act('edit')} aria-label="Profilfoto im Profil ergänzen">${esc(initials)}<span>${icon('camera',16)}</span></button>`
+      :`<span class="pfMonogram" aria-hidden="true">${esc(initials)}</span>`;
     const place=[p.city,modeText[p.mode]].filter(Boolean).join(' · ');
     const when=SetupState.summary({days:p.days||[],slots:p.slots||[]});
-    const offered=p.skills?.join(' · ')||'Noch offen',needed=p.needs?.join(' · ')||'Noch offen';
-    return `<header class="pfHead">
-      ${photo}
-      <div><h2>${esc(p.display_name||'Mitglied')}</h2>
-      ${p.course?`<p>${esc(p.course)}</p>`:''}
-      ${place?`<p class="pfPlace">${esc(place)}</p>`:''}</div>
+    const skills=list=>list?.length?list.map(s=>`<span>${esc(s)}</span>`).join(' '):'Noch offen';
+    return `<header class="pfPass">
+      <div class="pfStock">
+        <span class="pfWatermark" aria-hidden="true">${imprint.symbol}</span>
+        <div class="pfImprint"><span aria-hidden="true">${imprint.black}</span>Skill-Pass</div>
+        <div class="pfHead">
+          ${photo}
+          <div><h2>${esc(name)}</h2>
+          ${place?`<p class="pfPlace">${esc(place)}</p>`:''}</div>
+        </div>
+      </div>
+      <div class="ticket pfTicket">
+        <div><small>${own?'Ich biete':'Bietet'}</small><strong>${skills(p.skills)}</strong></div>
+        <i>${icon('swap',18)}</i>
+        <div><small>${own?'Ich suche':'Sucht'}</small><strong>${skills(p.needs)}</strong></div>
+      </div>
     </header>
     ${ratingLabel(p.id)}
     ${p.bio?`<p class="pfBio">${esc(p.bio)}</p>`:''}
-    <div class="ticket pfTicket">
-      <div><small>${own?'Ich biete':'Bietet'}</small><strong>${esc(offered)}</strong></div>
-      <i>${icon('swap',18)}</i>
-      <div><small>${own?'Ich suche':'Sucht'}</small><strong>${esc(needed)}</strong></div>
-    </div>
-    <div class="pfAvailability">${icon('clock',17)}<span>${esc(when)}</span></div>`;
+    <div class="pfFacts">
+      ${p.course?`<p>${icon('graduationCap',17)}<span>${esc(p.course)}</span></p>`:''}
+      ${when?`<p class="pfAvailability">${icon('clock',17)}<span>${esc(when)}</span></p>`:''}
+    </div>`;
   }
   function preview(item,video){
     const src=video?item.posterUrl:item.mediaUrl;
@@ -5480,19 +5699,20 @@ const {portfolioView,showPortfolioWork} = (() => {
       entries.push({item,name:titleOf(item),button:act(item.reel?'reels':'offer',item.id)});
     }
     if(!entries.length&&!own)return '';
-    const tiles=entries.map(({item,name,button})=>{
+    const tiles=entries.map(({item,name,button},index)=>{
       const video=isVideo(item),compare=!!item.before_media;
       const kind=compare?'Vorher und nachher':item.reel?'Reel':video?'Video':item.gives?'Projekt':'Arbeitsprobe';
-      return `<button ${button} class="pfTile" aria-label="${esc(name)} · ${kind} öffnen">
+      const feature=index===0&&entries.length%2===1;
+      return `<button ${button} class="pfTile${feature?' pfFeature':''}" aria-label="${esc(name)} · ${kind} öffnen">
         ${preview(item,video)}
-        ${video||compare?`<span class="pfMark">${icon(video?'play':'swap',17)}</span>`:''}
-        <span class="pfTitle">${esc(name)}</span>
+        <span class="pfMark">${icon(video?'play':compare?'swap':'arrowUpRight',18)}</span>
+        <span class="pfCaption">${feature?`<small>${kind}</small>`:''}<span class="pfTitle">${esc(name)}</span></span>
       </button>`;
     }).join('');
     return `<section class="pfSection" aria-labelledby="pfWork">
       <div class="pfHeading"><h3 id="pfWork">Portfolio</h3>
       ${own&&entries.length?`<button type="button" data-pf-add>${icon('plus',18)}Arbeitsprobe</button>`:''}</div>
-      ${entries.length?`<div class="pfTiles ${entries.length===1?'solo':entries.length%2===1?'lead':''}">${tiles}</div>`:
+      ${entries.length?`<div class="pfTiles">${tiles}</div>`:
         `<button class="pfEmpty" type="button" data-pf-add>${icon('image',22)}<span><b>Erste Arbeit zeigen</b><small>Bild, Video oder Vorher-Nachher-Vergleich</small></span>${icon('plus',19)}</button>`}
     </section>`;
   }
@@ -5852,7 +6072,7 @@ function discoveryWhy(o,detail=false,ctx){
  const lead=strong?'Perfekter Swap':'Skills passen';
  return `<details class="skillMatch"${detail?' open':''}>
  <summary><span class="skillLead">${icon('circleCheck',17)}${lead}</span><span class="skillHint">${esc(hint)}</span>${icon('chevronDown',16)}</summary>
- <div class="skillReason"><p>Du bietest <b>${esc(label(o.wants))}</b> und suchst <b>${esc(label(o.gives))}</b>. Bei ${esc(name)} ist es genau umgekehrt.</p>${discoveryAvailability(s)}</div>
+ <div class="skillReason"><div class="luReason">${luStamp(strong?'happy':'idle')}<p>Du bietest <b>${esc(label(o.wants))}</b> und suchst <b>${esc(label(o.gives))}</b>. Bei ${esc(name)} ist es genau umgekehrt.</p></div>${discoveryAvailability(s)}</div>
  </details>`;
 }
 function discoveryTeam(o){
@@ -6579,6 +6799,81 @@ function transitionPage(){
  // Keep media layers and the live chat composer at their original coordinates.
  if(['reels','inbox'].includes(route.page))return;
  root.animate?.([{opacity:.63,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:185,easing:'cubic-bezier(.22,.74,.34,1)'})
+}
+
+;
+// One drawing per pose. The app reuses Lu's original rig, even on offline screens.
+const luStamp = (() => {
+ const stamps = new Map();
+ return (mood='idle')=>{
+  if(!stamps.has(mood)){
+   const t=mood==='happy' ? .52 : 1.04;
+   const ns='http://www.w3.org/2000/svg',id='lu-pose-'+mood;
+   // Share the paths across all folded explanations instead of inserting
+   // another full copy of the puppet for every result in a long feed.
+   const sprite=document.createElementNS(ns,'svg');
+   sprite.setAttribute('aria-hidden','true');
+   sprite.setAttribute('width','0');
+   sprite.setAttribute('height','0');
+   sprite.style.position='absolute';
+   const rig=window.luFrame(mood,t,.5);
+   sprite.innerHTML=rig.replace(/^<svg [^>]+? fill=/,'<defs><g id="'+id+'" fill=').replace('</svg>','</g></defs>');
+   document.body.append(sprite);
+   stamps.set(mood,`<span class="luStamp" aria-hidden="true"><svg viewBox="44 0 319 326"><use href="#${id}"/></svg></span>`);
+  }
+  return stamps.get(mood);
+ };
+})();
+
+// Use the same public, filtered results as the project feed. Each project must
+// establish its own two-way exchange, regardless of the owner's other offers.
+function luSelection(list,ctx){
+ return list.map(o=>({o,match:discoveryMatch(o,ctx)}))
+  .filter(({o,match:m})=>m.reciprocal && !o.private_for)
+  .sort((a,b)=>Number(b.match.strong)-Number(a.match.strong)||b.match.score-a.match.score);
+}
+
+function luIntro(list,ctx){
+ const picks=luSelection(list,ctx);
+ const names=new Map();
+ for(const {match:m} of picks)if(m.person.avatarUrl)names.set(m.person.id,m.person);
+ const first=ctx.me?.display_name?.trim().split(/\s+/)[0];
+ const title=first?'Hey, '+first+'!':'Hey!';
+ const caption=picks.length===0?'Welche Skills suchst du?':picks.length===1?'1 Projekt passt zu dir':picks.length+' Projekte passen zu dir';
+ const faces=Array.from(names.values()).slice(0,3).map(p=>avatar(p,31)).join('');
+ return `<button ${act('luPicks')} class="luIntro" aria-haspopup="dialog">
+  ${luStamp()}<span class="luWords"><b>${esc(title)}</b><small>${caption}</small></span>
+  <span class="luFaces" aria-hidden="true">${faces}</span>${icon('chevronRight',18)}
+ </button>`;
+}
+
+function showLuPicks(){
+ const ctx=discoveryContext(),picks=luSelection(findResults({tab:'forYou'}),ctx);
+ const intro=`<div class="luNote">${luStamp(picks.length?'happy':'idle')}<p>${picks.length?'Hier sucht jemand genau das, was du anbietest. Und umgekehrt.':'Für deine Skills gibt es gerade keinen direkten Tausch. Du kannst im Profil weitere Skills ergänzen.'}</p></div>`;
+ const rows=picks.map(({o,match:m})=>{
+  const p=m.person,src=o.reel?o.posterUrl:o.mediaUrl;
+  const time=m.schedule.placeConflict?'Ort abstimmen':m.schedule.timeConflict?'Zeit abstimmen':
+   m.strong?SetupState.summary({days:m.schedule.days,slots:m.schedule.slots}):'Skills passen';
+  return `<button ${act('offer',o.id)} class="luPick">
+   <span class="pickPhoto">${src?`<img alt="" loading="lazy" decoding="async" src="${esc(src)}">`:artAssets.symbol}</span>
+   <span class="pickText"><small>${esc(p.display_name)}</small><b>${esc(titleOf(o))}</b>
+   <span class="pickTerms">${esc(o.wanted)} ${icon('swap',15)} ${esc(o.title)}</span>
+   <small class="pickTime">${icon(m.strong?'circleCheck':'clock',14)} ${esc(time)}</small></span>
+   ${icon('chevronRight',17)}
+  </button>`;
+ }).join('');
+ modal('Lus Auswahl',intro+(rows||btn('edit','Skills bearbeiten','','primary full','userRoundPen')));
+}
+
+// Round-ended, slightly asymmetric silhouettes echo the mark in the wordmark.
+function swapNavIcon(op,fallback){
+ const strokes={
+  feed:'<path d="M3 10.1q0-1.6 1.4-2.7l5.5-4.1q2.1-1.55 4.2 0l5.5 4.1q1.4 1.1 1.4 2.7v7.6q0 3-3.1 3H6.1Q3 20.7 3 17.7Z"/><path d="M8.8 15.3q3.2 3 6.4 0"/>',
+  reels:'<rect x="3" y="3" width="18" height="18" rx="5.6"/><path d="M3.5 8h17M8 3.3 11 8m3-4.7L17 8"/><path fill="currentColor" stroke="none" d="M10 11.6q0-.8.8-.4l4.7 2.7q.7.4 0 .8l-4.7 2.7q-.8.4-.8-.4Z"/>',
+  inbox:'<path d="M21.5 11.4a9.3 8.6 0 0 1-9.6 8.7q-2.1 0-4-.7l-4.7 1.4 1.15-4.5a8.6 8.6 0 0 1-1.8-5.15C2.55 6.4 6.6 2.8 12 2.8s9.5 3.8 9.5 8.6Z"/><path d="M8.3 10h7.4m-7.4 3.5h4.5"/>',
+  profile:'<circle cx="12" cy="7.5" r="4.3"/><path d="M4.6 19.9c0-3.2 3.4-5.4 7.4-5.4s7.4 2.2 7.4 5.4q0 1-1 1H5.6q-1 0-1-1Z"/>'
+ };
+ return strokes[op]?`<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">${strokes[op]}</svg>`:icon(fallback,24);
 }
 
 ;
