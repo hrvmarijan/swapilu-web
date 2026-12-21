@@ -680,6 +680,18 @@ dialog.postSheet .postHint,dialog.postSheet .postFormats button{color:var(--mute
 .ib-log{display:flex;flex-direction:column;align-items:stretch;gap:8px;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:12px 0 16px}
 .ib-log>*{flex:none}
 .ib .ib-log .ib-empty{padding:12px 4px;margin:auto}
+@media(max-height:700px){
+ .ib .ib-log .ib-empty{padding:6px 4px;gap:8px}
+ .ib .ib-log .ib-welcome{width:min(27cqw,12svh);margin:0 auto}
+ .ib .ib-log .ib-empty p{font-size:15px;line-height:20px;text-wrap:balance}
+ .ib .ib-log .ib-empty button{margin-top:4px}
+}
+@media(max-height:610px){
+ #app[data-screen=inbox]:not(.thread){--header-h:calc(50px + env(safe-area-inset-top,0px))}
+ .ib .ib-tabs button{min-height:44px}
+ .ib .ib-tabs{margin-bottom:8px}
+ .ib .ib-request{gap:10px}
+}
 .ib .ib-readonly,.ib .ib-day{text-align:center;font-size:14px;line-height:20px;color:var(--muted);padding:8px 0}
 .ib-bubble{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;max-width:min(86%,440px);padding:10px 16px;border-radius:20px;background:var(--soft);align-self:flex-start;border-bottom-left-radius:8px}
 .ib-bubble>span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
@@ -1320,9 +1332,9 @@ body{min-height:100vh;min-height:100dvh}
 .skillMatch .skillHint{font-weight:460;color:var(--muted);font-size:14px}
 .skillMatch[open] .skillHint{display:none}
 .skillMatch svg,.teamRoles svg,.talentRow svg{flex:none}
-.skillMatch summary>svg{grid-column:2;grid-row:1 / span 2;color:var(--muted);transition:transform .18s ease-out}
-.skillMatch[open] summary>svg{grid-row:1}
-.skillMatch[open] summary>svg{transform:rotate(180deg)}
+.skillMatch:not([open]) .skillLead{grid-column:1 / -1}
+.skillMatch summary>svg{grid-column:2;grid-row:2;color:var(--muted);transition:transform .18s ease-out}
+.skillMatch[open] summary>svg{grid-row:1;transform:rotate(180deg)}
 .skillReason{padding-bottom:12px;font-size:15px;line-height:21px}
 .skillReason b{font-weight:620}
 .post .skillReason .agreement{gap:6px;font-size:14px;margin:9px 0 0}
@@ -1615,7 +1627,9 @@ body{min-height:100vh;min-height:100dvh}
 .scPair span:not(.avatar){display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;line-height:18px;font-weight:600;overflow-wrap:anywhere}
 .scPair span:not(.avatar):last-child{flex-direction:row-reverse;text-align:right}
 .scTicket .scPair{padding-bottom:18px;border-bottom:1px dashed #191b1970}
-.scTicket h3{margin:18px 0 8px;font-size:24px;line-height:28px;letter-spacing:-.042em}
+.scTicket h3{margin:18px 0 8px;font:italic 35px/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em;text-wrap:balance}
+.scTicket .scSeal{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink-print);color:var(--stamp)}
+.scTicket .scSeal svg{width:19px;height:20px}
 .scTicket p{font-size:16px;line-height:23px;white-space:pre-wrap}
 .pfSuccess .grow small{display:block;color:var(--muted);font-size:14px}
 .tapSetting{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:16px;min-height:48px}
@@ -1658,16 +1672,17 @@ body{min-height:100vh;min-height:100dvh}
 .luStamp svg{width:100%;height:100%;display:block;overflow:visible}
 :root[data-tone=dark] .luStamp{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff9)}
 .luIntro,.luNote,.luReason,.luPick{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-width:0}
-.luIntro{min-height:56px;padding:5px 0 8px;gap:8px}
-.luIntro .luStamp{width:44px;margin-left:-3px}
+.luIntro{min-height:58px;padding:5px 0 13px;gap:8px}
+.luIntro .luStamp{width:40px;margin-left:-3px}
 .luWords{min-width:0;flex:1;font-size:15px;line-height:20px;letter-spacing:-.024em;font-weight:510}
 .luWords b{font-weight:680}
-.luWords small{font-size:inherit}
+.luWords small{font-size:inherit;letter-spacing:inherit}
 .luPick :is(b,small){display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .luIntro>svg{color:var(--muted);flex:none}
-.luNote{background:var(--paper-soft);border-radius:20px;align-items:flex-end;margin:2px auto 10px;padding:12px 15px 0 7px;overflow:hidden}
-.luNote .luStamp{width:74px;align-self:flex-end}
+.luNote{background:var(--paper-soft);border-radius:20px;align-items:center;margin:2px auto 10px;padding:10px 15px 10px 7px;overflow:hidden}
+.luNote .luStamp{width:64px;margin-bottom:8px}
 .luNote p,.luReason p{font-size:15px;line-height:21px;letter-spacing:-.015em;margin:0;padding:0 0 12px}
+.luNote p{padding:0;text-wrap:pretty}
 .luPick{padding:16px 0;min-height:110px}
 .luPick+.luPick{border-top:1px solid var(--line)}
 .luPick>svg{flex:none}
@@ -1703,8 +1718,8 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
 #app .post.details .mediaFrame{margin-bottom:0}
 #app .post .mediaFrame+.ticket{border-radius:0 0 var(--card-edge) var(--card-edge)}
 #app .post .credited .cover{
- min-height:202px;aspect-ratio:1.18;
- max-height:max(202px,calc(100svh - var(--header-h) - var(--nav-h) - 394px))
+ min-height:194px;aspect-ratio:1.18;
+ max-height:max(194px,calc(100svh - var(--header-h) - var(--nav-h) - 398px))
 }
 #app .post .credited:has(.longName) .cover{min-height:242px}
 #app .post .credited .overlay{
@@ -1712,7 +1727,7 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
  background:linear-gradient(180deg,#070811c9 0,#090a1299 48px,transparent 100px),
  linear-gradient(0deg,#070911e5 0,#0b0c126b 31%,transparent 58%)
 }
-.projectSubtitle{font-size:16px;font-weight:510;line-height:21px;letter-spacing:-.018em;text-wrap:pretty;margin-top:3px}
+.projectSubtitle{font-size:16px;font-weight:510;line-height:21px;letter-spacing:-.018em;text-wrap:pretty;margin-top:3px;overflow-wrap:anywhere}
 #app .post .coverPin{z-index:2;background:#17181961;color:white;border:1px solid #ffffff73}
 #app .typeCover+.coverPin{background:#fffc;color:var(--ink-print);border-color:#191b1919}
 #app .post .coverPin.saved{background:var(--stamp);border-color:transparent;color:var(--ink-print)}
@@ -1722,6 +1737,7 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
 .post .ticket.swapTicket i svg{width:20px;height:22px}
 .post .ticket.swapTicket strong{font-size:clamp(16px,4.6cqw,20px);line-height:1.2;font-weight:710;letter-spacing:-.045em}
 .post .ticket.swapTicket small{font-weight:510;line-height:17px}
+.ticket.swapTicket strong,.ib .ticket.ib-ticket strong{hyphens:manual;text-wrap:balance;overflow-wrap:anywhere}
 /* Keep the ticket, explanation and action on the same piece of paper. */
 #app .post.cleanPost{
  margin:0 0 22px;padding:0;border:0;border-radius:var(--card-edge);background:var(--surface);
@@ -1738,11 +1754,13 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
 #app .postActions [data-do=want]{flex-direction:row-reverse;gap:8px}
 #app .postActions [data-do=want] svg{color:currentColor;stroke-width:2.2}
 .projectBody .skillMatch{margin:0 0 10px}
-.projectBody .skillMatch+.postText{border:0;padding:0}
-.post .skillMatch summary .skillLead{font-weight:610;letter-spacing:-.023em;color:var(--ink)}
+.post .skillMatch summary .skillLead{font-size:clamp(14px,3.8cqw,15px);font-weight:610;letter-spacing:-.023em;color:var(--ink);text-wrap:balance}
 .post .skillMatch summary .skillLead svg{stroke-width:2.2;color:var(--success)}
 #app .workPair .swapTicket{background:var(--paper-soft);color:var(--ink)}
 #app .workPair .swapTicket i{background:var(--stamp);color:var(--ink-print)}
+.workRow .workPair .skillMatch{margin:12px 0 2px}
+.workRow>p{white-space:pre-line}
+.workRow>p b{display:block;margin-bottom:2px}
 #app .workRow .workLink :is(img,video,.printMark){width:82px;height:83px;border-radius:18px}
 #app .workRow .workLink strong{font-size:23px;line-height:26px;overflow-wrap:anywhere}
 /* Brand mark and ticket carry through to the other work surfaces. */
@@ -1779,8 +1797,8 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
  #nav .navlink sup,#nav .navlink.inSection sup{top:3px;left:calc(50% + 6px);transform:none}
  #app:not(.thread,.cinemaMode)::after{
   content:"";position:fixed;z-index:8;pointer-events:none;bottom:0;left:0;right:0;
-  width:100cqw;max-width:640px;margin:auto;height:calc(var(--nav-h) + 32px);
-  background:linear-gradient(transparent,var(--bg) 42px,var(--bg))
+  width:100cqw;max-width:640px;margin:auto;height:calc(var(--nav-h) + 18px);
+  background:linear-gradient(transparent,var(--bg) 32px,var(--bg))
  }
  #app:not(.thread) #content{padding-bottom:38px}
  #app.cinemaMode #content{padding-bottom:0}
@@ -1801,21 +1819,42 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
  #app .post .ticket.swapTicket i svg{width:17px;height:18px}
  #app .post .credited .overlay{padding:12px 14px}
  .post .cover .projectName.editorial{font-size:42px}
- .post .skillMatch :is(.skillLead,.skillHint){font-size:13px}
+ .post .skillMatch .skillHint{font-size:13.5px}
+ .luNote .luStamp{width:48px}
+ .luPick{gap:9px;padding-block:12px}
+ .luNote p,.pickTerms{font-size:14px;line-height:19px}
  #app .workRow .workLink :is(img,video,.printMark){width:66px;height:68px}
  #app .workRow .workLink strong{font-size:20px;line-height:23px}
 }
 @media (max-height:700px){
- .luIntro{min-height:48px;padding-block:4px 6px}
- .luIntro .luStamp{width:38px}
+ #app[data-screen=feed]{--header-h:calc(50px + env(safe-area-inset-top,0px))}
+ .luIntro{min-height:50px;padding-block:4px 11px}
+ .luIntro .luStamp{width:35px}
  .credited .cover img{object-position:center 25%}
- #app .post .credited .cover{min-height:182px;max-height:clamp(182px,calc(100svh - 470px),220px)}
+ #app .post .credited .cover{min-height:165px;max-height:clamp(165px,calc(100svh - var(--header-h) - var(--nav-h) - 374px),220px)}
  #app .post .credited:has(.longName) .cover{min-height:220px}
  #app .post .credited .overlay{padding-bottom:12px}
  #app .cleanPost .ticket.swapTicket{min-height:66px}
  .post .cover .projectName.editorial{font-size:42px}
  .projectBody{padding-block:11px 12px}
  .projectFoot{margin-top:11px}
+}
+@media (max-height:640px){
+ /* A tap on the match still opens the full note, and the cover opens the project. */
+ .cleanPost .projectBody .skillMatch:not([open])+.postText{display:none}
+ .cleanPost .projectBody .skillMatch:not([open]){margin-bottom:0}
+ #app .post .credited .cover{min-height:146px;max-height:clamp(146px,calc(100svh - var(--header-h) - var(--nav-h) - 298px),210px)}
+ #app .post .credited:has(.longName) .cover{min-height:210px}
+ #app .post .credited .overlay{padding:10px 14px}
+ .post .cover .projectName.editorial{font-size:35px}
+ .projectSubtitle{font-size:14px;line-height:18px;margin-top:1px}
+ #app .cleanPost .ticket.swapTicket{min-height:58px;padding-block:9px}
+ .projectBody{padding-block:8px 10px}
+ .projectFoot{margin-top:8px}
+ #app .projectFoot .postActions .btn,.projectFoot>.iconBtn{min-height:44px;height:auto}
+ .projectFoot>.iconBtn{width:44px}
+ .projectBody .skillMatch summary{line-height:18px;gap:2px}
+ #app .projectBody .skillMatch summary .skillLead{font-size:13.5px}
 }
 @media (prefers-reduced-motion:no-preference){
  .luIntro .luStamp{animation:luHello .65s .08s cubic-bezier(.27,.75,.44,1) both}
@@ -4264,7 +4303,7 @@ window.entry={start};
       '<button class="ib-jump" type="button" hidden>Neue Nachrichten ↓</button></div>'+
       '<div><p class="ib-error" role="status" hidden></p>'+
       (editable?'<form class="ib-compose"><button class="ib-propose" type="button" aria-label="Projektplan" title="Projektplan">'+icon('calendarDays',20)+'</button>'+
-      '<textarea rows="1" maxlength="'+(contact?2000:4000)+'" placeholder="Nachricht schreiben …" aria-label="Nachricht schreiben" enterkeyhint="send"></textarea><button type="submit" class="iconBtn" aria-label="Nachricht senden">'+icon('send',20)+'</button></form>':
+      '<textarea rows="1" maxlength="'+(contact?2000:4000)+'" placeholder="Nachricht …" aria-label="Nachricht schreiben" enterkeyhint="send"></textarea><button type="submit" class="iconBtn" aria-label="Nachricht senden">'+icon('send',20)+'</button></form>':
       '<p class="ib-readonly">'+(blocked?'Dieser Kontakt ist nicht mehr verfügbar.':s.status==='completed'?'Euer Swap ist abgeschlossen.':'Dieser Chat ist geschlossen.')+'</p>')+
       '</div></section>';
     const log=el.querySelector('.ib-log'),jump=el.querySelector('.ib-jump'),err=el.querySelector('.ib-error');
@@ -4291,7 +4330,7 @@ window.entry={start};
       if(input.value!==memo.text)input.value=memo.text;
       send.disabled=memo.busy||!memo.text.trim();
       input.style.height='auto';
-      input.style.height=Math.min(128,input.scrollHeight)+'px';
+      if(input.value)input.style.height=Math.min(128,input.scrollHeight)+'px';
       const starter=log.querySelector('.ib-starter');
       if(starter)starter.hidden=memo.busy||!!memo.text;
       restore();
@@ -4856,7 +4895,7 @@ function want(o){
  byId('propose').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);run(async()=>{await Cloud.interest(f.get('offer'),o.id,f.get('note').trim());sheet.close();await refresh();go('inbox',null,'sent');toast('Anfrage gesendet')},e.submitter)}
 }
 function toolsFor(id){
- if(id===uid)return modal('Mein Profil',menu('swaps','Meine Swaps','swap')+menu('weekly','Wochencheck','calendarDays')+menu('shareMine','Tauschkarte erstellen','share')+menu('saved','Gemerkt','bookmark')+menu('settings','Einstellungen','settings'));
+ if(id===uid)return modal('Mein Profil',menu('swaps','Meine Swaps','swap')+menu('weekly','Wochencheck','calendarDays')+menu('shareMine','Tauschkarte erstellen','share')+menu('settings','Einstellungen','settings'));
  return modal('Profiloptionen',menu('report','Profil melden','flag',id)+menu('block','Profil blockieren','ban',id,'danger'))
 }
 function controls(){
@@ -4899,7 +4938,9 @@ async function handle(op,id,b){
  const on=!saved(id);await Cloud.bookmark(id,on);
  data.bookmarks=data.bookmarks.filter(r=>r.offer_id!==id);if(on)data.bookmarks.push({offer_id:id,owner_id:uid});
  if(route.page==='saved')renderBody();else{b.classList.toggle('saved',on);b.setAttribute('aria-label',on?'Nicht mehr merken':'Merken')}
- toast(on?'Gemerkt':'Aus Gemerkt entfernt');break}
+ toast(on?'Gemerkt':'Aus Gemerkt entfernt');
+ if(on&&route.page==='feed')noticeNode.append(' · Im Profil ansehen');
+ break}
  case 'menu':toolsFor(id);break;
  case 'offerMenu':if(!o||o.private_for)break;modal('Projektoptionen',menu('offer','Projektdetails','arrowUpRight',id)+(o.owner_id===uid?(o.team_open&&o.roles?.length?menu('manageRoles','Teamrollen verwalten','users',id):'')+menu('weekly','Wochencheck','calendarDays',id)+menu('share','Tauschkarte erstellen','share',id)+menu('archive',o.active?'Pausieren':'Erneut veröffentlichen','archive',id):menu('profile','Profil ansehen','user',o.owner_id)+menu('reportContent',o.reel?'Reel melden':'Projekt melden','flag',id)+menu('block','Profil blockieren','ban',o.owner_id,'danger'))+(location.protocol==='https:'&&!Cloud.preview?menu('copyLink','Projektlink kopieren','link',id):''));break;
  case 'copyLink':{const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('projekt',id);await navigator.clipboard.writeText(u.href);sheet.close();toast('Link kopiert');break}
@@ -6240,7 +6281,8 @@ async function successScreen(id){
  const pair=c||s,own=pair&&[pair.sender,pair.recipient].includes(uid);
  if(!pair||(!c&&(!own||s.status!=='completed')))return toast('Diese Karte ist gerade nicht verfügbar.');
  const a=profile(pair.sender),b=profile(pair.recipient);
- const partners=`<div class="scPair">${[a,b].map(p=>`<span>${avatar(p,32)}${esc(p?.display_name||'Mitglied')}</span>`).join(icon('swap',20))}</div>`;
+ const seal=`<i class="scSeal" aria-hidden="true">${artAssets.symbol}</i>`;
+ const partners=`<div class="scPair">${[a,b].map(p=>`<span>${avatar(p,32)}${esc(p?.display_name||'Mitglied')}</span>`).join(c?seal:icon('swap',20))}</div>`;
  const change=async(fn,msg)=>{await fn();if(uid!==user)return;sheet.close();await refresh();toast(msg)};
  if(!c){
   modal('Erfolgskarte erstellen',`<form id="successForm" class="formGrid">${partners}
@@ -7187,7 +7229,7 @@ function luIntro(picks,ctx){
 
 function showLuPicks(){
  const ctx=discoveryContext(),picks=luSelection(findResults({tab:'forYou'}),ctx);
- const intro=`<div class="luNote">${luStamp(picks.length?'happy':'idle')}<p>${picks.length?'Hier passen eure Skills in beide Richtungen. Tippe auf ein Projekt, um die gemeinsamen Zeiten zu sehen.':'Für deine Skills gibt es gerade keinen direkten Tausch. Du kannst im Profil weitere Skills ergänzen.'}</p></div>`;
+ const intro=`<div class="luNote">${luStamp(picks.length?'happy':'idle')}<p>${picks.length?'Ihr bietet euch gegenseitig genau die Skills an, die ihr sucht.':'Gerade passt kein Projekt in beide Richtungen. Ergänze deine Skills im Profil.'}</p></div>`;
  const rows=picks.map(({o,match:m})=>{
   const p=m.person,src=o.reel?o.posterUrl:o.mediaUrl;
   const time=m.schedule.placeConflict?'Ort abstimmen':m.schedule.timeConflict?'Zeit abstimmen':
