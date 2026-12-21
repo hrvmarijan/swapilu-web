@@ -595,13 +595,9 @@ dialog.postSheet .postHint,dialog.postSheet .postFormats button{color:var(--mute
 .ib .ib-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;letter-spacing:-.025em}
 .ib-count{display:inline-grid;place-items:center;min-width:24px;height:21px;padding:0 5px;border-radius:999px;color:#191B19;background:var(--mango);font-size:13px;font-weight:700;line-height:1;letter-spacing:0}
 .ib .ib-intro{font-size:15px;line-height:22px;letter-spacing:-.25px;color:var(--muted);margin:20px 0 14px}
-.ib-request{padding:16px 14px 12px;display:grid;gap:12px;background:var(--surface);border:1px solid var(--ib-stroke);border-radius:23px;margin-bottom:14px}
-.ib .ib-request .ib-actions{gap:9px}
+.ib-request{padding:16px;display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--card-edge);margin-bottom:16px}
 .ib .ib-request .ib-actions .btn{min-height:45px;padding:0 8px;font-size:15px;font-weight:650;letter-spacing:-.3px;white-space:nowrap;line-height:1.2}
 .ib .ib-request .ib-actions .btn.primary{flex:1.27}
-.ib .ib-request .ib-person{padding:0 4px 2px 1px}
-.ib .ib-request .ib-person strong{font-size:18px;line-height:22px}
-.ib .ib-request .ib-person .ib-text{font-size:13.5px;line-height:18px;gap:2px}
 .ib-group+.ib-group{border-top:1px solid var(--line)}
 .ib .ib-chatrow{border-bottom:1px solid var(--line)}
 .ib .ib-group h2{font-weight:650;letter-spacing:-.02em;font-size:17px;line-height:24px;margin-top:24px}
@@ -622,10 +618,20 @@ dialog.postSheet .postHint,dialog.postSheet .postFormats button{color:var(--mute
 .ib .is-new .ib-preview{color:var(--ink);font-weight:600}
 .ib-unread{height:10px;width:10px;flex-shrink:0;background:var(--mango);border-radius:100%}
 .ib :is(.ib-chatrow,.ib-person,.ib-goto)>svg:last-child{color:var(--muted);flex-shrink:0}
-.ib .ib-ticket{width:100%;text-align:left;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:12px;background:var(--ib-strip);border-radius:15px;padding:10px 14px;min-height:61px}
-.ib-ticket small,.ib-ticket strong{display:block}
-.ib-ticket small{color:var(--ib-label);font-size:13px;letter-spacing:-.2px;line-height:17px;font-weight:500}
-.ib-ticket strong{font-size:15px;line-height:20px;margin-top:3px;letter-spacing:-.45px;font-weight:700}
+/* Share the feed's ticket cutouts and perforation. Compact type keeps full terms readable. */
+.ib .ticket.ib-ticket{width:100%;min-width:0;text-align:left;background:var(--stamp);color:var(--ink-print);grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);padding:13px 17px;gap:9px;min-height:76px;border-radius:16px}
+.ib .ib-ticket>span{min-width:0;overflow-wrap:anywhere}
+.ib .ticket.ib-ticket i{color:var(--stamp);background:var(--ink-print);width:32px;height:32px}
+.ib .ticket.ib-ticket i svg{width:18px;height:20px}
+.ib .ticket.ib-ticket small{color:#433005;font-size:13px;line-height:17px;font-weight:510;margin:0 0 3px}
+.ib .ticket.ib-ticket strong{font-size:16px;line-height:20px;letter-spacing:-.035em;font-weight:680;hyphens:auto}
+@container layout (max-width:365px){
+ .ib .ticket.ib-ticket{padding:12px 14px;gap:6px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}
+ .ib .ticket.ib-ticket i{width:28px;height:28px}
+ .ib .ticket.ib-ticket i svg{width:16px;height:18px}
+ .ib .ticket.ib-ticket small{font-size:12px}
+ .ib .ticket.ib-ticket strong{font-size:15px;line-height:19px}
+}
 .ib .ib-noteDetails{margin:-8px 0}
 .ib .ib-noteDetails summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;line-height:20px;font-weight:500;color:var(--muted);min-height:40px;padding:0 4px;list-style:none}
 .ib-noteDetails summary::-webkit-details-marker{display:none}
@@ -639,17 +645,24 @@ dialog.postSheet .postHint,dialog.postSheet .postFormats button{color:var(--mute
 .ib .ib-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,12dvh,124px) 8px 32px;gap:12px}
 .ib .ib-empty p{max-width:34ch;color:var(--muted)}
 .ib .ib-empty button{margin-top:8px;min-width:160px}
-.ib .ib-detail{padding-top:16px}
-.ib .ib-hero{justify-content:space-between}
+.ib .ib-detail{padding-top:4px}
+.ib .ib-hero{justify-content:space-between;gap:8px}
+.ib .ib-hero>div{min-width:0}
+#app .ib .ib-hero h2{font-size:clamp(23px,7cqw,29px);line-height:1.13;letter-spacing:-.05em}
+.ib .ib-hero.complete h2{color:var(--success)}
+.ib .ib-hero p{font-size:15px;line-height:21px;margin-bottom:3px}
 .ib .ib-hero p,.ib .ib-step p{color:var(--muted)}
-.ib .ib-hint{margin:8px 0 20px}
-.ib .ib-step{margin-top:20px;display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
-.ib .ib-step>div{display:flex;align-items:baseline;gap:8px;justify-content:space-between}
-.ib .ib-step>div>span{font-size:14px;color:var(--muted)}
+.ib .ib-hint{margin:4px 0 18px;font-size:15px;line-height:21px;text-wrap:pretty}
+.ib .ib-handoffs{padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.ib .ib-step{display:grid;gap:6px;padding-block:13px}
+.ib .ib-step+.ib-step{border-top:1px dashed var(--line)}
+.ib .ib-step>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.ib .ib-step>div>strong{font-size:15px;line-height:20px;letter-spacing:-.025em;font-weight:630}
+.ib .ib-step>div>span{display:flex;align-items:center;gap:5px;font-size:14px;line-height:20px;flex-shrink:0;color:var(--muted)}
 .ib .ib-step>div>.ok{color:var(--success)}
 .ib .ib-step a{color:inherit;text-decoration:underline;text-underline-offset:3px}
-.ib .ib-step .ib-note{color:var(--ink);margin-top:4px}
-.ib .ib-options{margin:24px 0;display:grid;gap:12px}
+.ib .ib-step .ib-note{color:var(--muted);font-size:15px;line-height:21px}
+.ib .ib-options{margin:18px 0;display:grid;gap:10px}
 .ib .ib-cancel,.ib .ib-error,.ib-dialog .ib-error{color:var(--danger)}
 .ib-dialog{margin:auto;border-radius:20px;border:0;background:var(--surface);width:min(440px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);padding:24px;box-shadow:0 16px 56px #0002}
 .ib-dialog::backdrop{background:#12131366;backdrop-filter:blur(4px)}
@@ -858,26 +871,20 @@ dialog.postSheet{padding:18px 20px 8px;color:var(--ink);background:var(--paper);
 .commentPublish svg{background:var(--mango);color:#191b19;border-radius:100%;padding:6px;width:32px;height:32px;stroke-width:2.5}
 .commentPublish:disabled svg{background:var(--soft);color:var(--muted)}
 
-/* Request study, after inbox.css */
-.ib .ib-request{background:none;border:0;border-radius:0;padding:16px 0 24px;margin:0;gap:16px;box-shadow:none}
-.ib .ib-request+.ib-request{border-top:1px solid var(--line);padding-top:24px}
+/* A personal note, the two offers and the reply stay together. */
 .ib .ib-request .ib-person{padding:0;gap:12px}
 .ib .ib-request .ib-person .ib-text{gap:2px;font-size:14px;line-height:20px;letter-spacing:-.14px}
 .ib .ib-request .ib-person .ib-top{align-items:baseline;gap:8px}
 .ib .ib-request .ib-person strong{font-size:18px;font-weight:650;line-height:24px;letter-spacing:-.45px}
 .ib .ib-request .ib-person time{font-size:14px;font-weight:450;line-height:20px;color:var(--muted)}
 .ib .ib-request .ib-person .ib-course{font-weight:450;text-wrap:pretty;white-space:normal}
-.ib .ib-request .ib-note{font-size:16px;font-weight:400;line-height:24px;letter-spacing:-.12px;color:var(--ink);text-wrap:pretty;max-width:60ch}
+.ib .ib-request .ib-note{font-size:16px;font-weight:400;line-height:23px;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty;max-width:60ch}
 .ib .ib-request .ib-more{display:flex;align-items:center;margin-bottom:-8px;min-height:44px;font-size:14px;line-height:20px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.ib .ib-request .ib-ticket{position:relative;gap:12px;min-height:68px;padding:12px 20px;border-radius:12px;background:var(--ib-strip);color:var(--ink)}
-.ib .ib-request .ib-ticket::before,.ib .ib-request .ib-ticket::after{content:"";position:absolute;inset:calc(50% - 6px) auto auto 0;width:6px;height:12px;background:var(--bg);border-radius:0 6px 6px 0}
-.ib .ib-request .ib-ticket::after{left:auto;right:0;border-radius:6px 0 0 6px}
-.ib .ib-request .ib-ticket small{font-size:14px;line-height:20px;letter-spacing:-.14px;font-weight:450;color:var(--ib-label)}
-.ib .ib-request .ib-ticket strong{margin-top:0;font-size:16px;line-height:22px;letter-spacing:-.3px;font-weight:620;hyphens:auto}
-.ib .ib-request .ib-ticket svg{color:var(--ib-label);stroke-width:1.75}
-.ib .ib-request .ib-actions{gap:12px}
+.ib .ib-offerLink{text-align:left;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0;border-radius:12px}
+.ib .ib-offerTitle{display:flex;align-items:center;gap:4px;font-weight:600;letter-spacing:-.02em;color:var(--muted);font-size:14px;line-height:20px}
+.ib .ib-request .ib-actions{gap:10px}
 .ib .ib-request .ib-actions .btn{min-height:48px;line-height:20px;font-size:15px;letter-spacing:-.18px;font-weight:600}
-@media(max-width:365px){.ib .ib-request .ib-ticket{padding-inline:14px;gap:8px}.ib .ib-request .ib-ticket strong{font-size:15px}.ib .ib-request .ib-actions{gap:8px}}
+@media(max-width:365px){.ib .ib-request{padding:14px 12px}.ib .ib-request .ib-actions{gap:8px}.ib .ib-request .ib-actions .btn{font-size:14px}}
 
 /* A Reel invitation belongs to the person and their video, not to an offer pair. */
 #sheet:has(.reel-contact){
@@ -963,10 +970,6 @@ body{min-height:100vh;min-height:100dvh}
  :root{--dock-h:64px;--dock-gap:max(10px,env(safe-area-inset-bottom,0px))}
 }
 @container layout (max-width:699px){
- /* Leave room for the feed tabs, byline, ticket, two lines of copy and action. */
- .cleanPost:has(+ .mobileReels) .cover{
-  max-height:max(160px,calc(100dvh - var(--header-h) - var(--nav-h) - 330px));
- }
  #nav{
   --inset:8px;
   --slot:calc((100% - 2 * var(--inset)) / var(--tab-count,5));
@@ -1271,9 +1274,6 @@ body{min-height:100vh;min-height:100dvh}
  aspect-ratio:5 / 4;
  border-radius:20px 20px 0 0;
 }
-.post.cleanPost:has(+.mobileReels) .cover{
- max-height:max(156px,calc(100dvh - var(--header-h) - var(--nav-h) - 370px));
-}
 .post.cleanPost .cover .overlay,.post.details .cover .overlay{
  padding:16px 18px;
  background:linear-gradient(180deg,transparent 28%,#0a0c120a 42%,#0a0c1263 69%,#0a0c12b8 100%);
@@ -1306,24 +1306,30 @@ body{min-height:100vh;min-height:100dvh}
 /* One compact, accessible disclosure instead of a score, chart or percentage. */
 .skillMatch{margin:2px 0}
 .skillMatch summary{
- display:flex;align-items:center;gap:7px;list-style:none;min-height:44px;
- font-size:14px;line-height:20px;letter-spacing:-.02em;cursor:pointer;touch-action:manipulation;
+ display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;
+ gap:4px 6px;list-style:none;min-height:44px;
+ font-size:15px;line-height:20px;letter-spacing:-.02em;cursor:pointer;touch-action:manipulation;
 }
 .skillMatch summary::marker{content:''}
 .skillMatch summary::-webkit-details-marker{display:none}
 .skillMatch .skillLead,.talentRow .talent .whyFit{
  display:inline-flex;align-items:center;gap:6px;color:var(--success);font-weight:600;
 }
-.skillMatch .skillHint{font-weight:500;color:var(--muted);margin-left:auto;text-align:right}
+.skillMatch summary :is(.skillLead,.skillHint){display:flex;align-items:flex-start;gap:7px;min-width:0}
+.skillMatch summary :is(.skillLead,.skillHint) svg{margin-top:2px}
+.skillMatch .skillHint{font-weight:460;color:var(--muted);font-size:14px}
+.skillMatch[open] .skillHint{display:none}
 .skillMatch svg,.teamRoles svg,.talentRow svg{flex:none}
-.skillMatch summary>svg{color:var(--muted);transition:transform .18s ease-out}
+.skillMatch summary>svg{grid-column:2;grid-row:1 / span 2;color:var(--muted);transition:transform .18s ease-out}
+.skillMatch[open] summary>svg{grid-row:1}
 .skillMatch[open] summary>svg{transform:rotate(180deg)}
 .skillReason{padding-bottom:12px;font-size:15px;line-height:21px}
 .skillReason b{font-weight:620}
 .post .skillReason .agreement{gap:6px;font-size:14px;margin:9px 0 0}
 .skillReason .agreement .inline{align-items:flex-start;gap:7px}
 .skillReason .inline svg{margin-top:1px}
-.cleanPost .skillMatch[open]+.postText{border-top:1px solid var(--line);padding-top:12px}
+.cleanPost .skillMatch[open] .skillReason{padding-bottom:2px}
+.cleanPost .skillMatch[open] .agreement{margin-top:0}
 .details .skillMatch{margin:10px 0 0}
 .scope .chip{min-height:44px}
 .listHead .teamSwitch{gap:10px}
@@ -1529,7 +1535,7 @@ body{min-height:100vh;min-height:100dvh}
 .ib .pr-all{color:var(--muted);gap:4px;font-size:14px;font-weight:560;letter-spacing:-.015em;min-height:44px}
 .ib .pr-rail{gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .ib .pr-rail::-webkit-scrollbar{display:none}
-.ib .pr-card,.ib .pr-toggle{min-width:0;gap:12px;text-align:left;width:100%;padding:12px 16px;min-height:68px;border-radius:16px;background:var(--ib-strip);color:var(--ink)}
+.ib .pr-card,.ib .pr-toggle{min-width:0;gap:12px;text-align:left;width:100%;padding:12px 16px;min-height:68px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .ib .pr-card{flex:0 0 min(82%,306px);scroll-snap-align:start}
 .ib .pr-card:only-child{flex-basis:100%}
 .ib .pr-card img,.ib .pr-card>i,.ib .pr-emblem{display:grid;place-items:center;object-fit:cover;flex:none;width:44px;height:44px;border-radius:12px;color:#191B19;background:var(--mango)}
@@ -1537,25 +1543,28 @@ body{min-height:100vh;min-height:100dvh}
 .ib .pr-ref{display:grid;grid-template-columns:minmax(0,1fr);flex:1;min-width:0;gap:1px}
 .ib .pr-ref strong,.ib .pr-ref>span:not(.pr-meter){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib .pr-ref strong{font-size:16px;font-weight:650;line-height:21px;letter-spacing:-.03em}
-.ib .pr-ref>span:not(.pr-meter){font-size:14px;line-height:20px;letter-spacing:-.015em;color:var(--ib-label)}
+.ib .pr-ref>span:not(.pr-meter){font-size:14px;line-height:20px;letter-spacing:-.015em;color:var(--muted)}
 .ib .pr-meter{display:flex;width:min(124px,100%);gap:4px;margin-top:5px}
 .ib .pr-meter i{display:block;width:auto;height:4px;flex:1;border-radius:4px;background:color-mix(in srgb,var(--ib-label) 22%,transparent)}
 .ib .pr-meter i.pr-lit{background:var(--success)}
-.ib .pr-card>svg,.ib .pr-toggle>svg{color:var(--ib-label);flex:none}
+.ib .pr-card>svg,.ib .pr-toggle>svg{color:var(--muted);flex:none}
 .ib .pr-toggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+.ib .pr-toggle.pr-swap{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 10px;padding:4px 0 0;background:none;border:0;min-height:48px;border-radius:12px}
+.ib .pr-swap .pr-meter{width:50px;margin:0;gap:3px}
+.ib .pr-swap .pr-ref>span.pr-state{line-height:18px}
+.ib .pr-terms{display:block;min-width:0}
+.ib .pr-swap .pr-terms{grid-column:1/-1}
+.ib .pr-swap .ib-ticket{min-height:64px;padding-block:10px}
+.ib .pr-swap .ib-ticket strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ib .pr-change{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:21px}
+.ib .pr-change b{display:block;font-weight:550;font-size:14px;line-height:19px;color:var(--muted);margin-bottom:3px}
+.ib .pr-change strong{font-weight:620;white-space:pre-wrap}
 .ib .pr-room{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 4px}
 .ib .pr-panel{padding:12px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .ib .pr-room:not(.pr-full) .pr-panel{max-height:min(38dvh,310px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;border-bottom:1px solid var(--line)}
 .ib .pr-room:not(.pr-full) .pr-panel:has(.pr-terms){padding-top:8px}
-.ib .pr-terms{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:12px;align-items:center;padding:8px 4px}
-.ib .pr-terms strong,.ib .pr-terms small{display:block;hyphens:auto;overflow-wrap:anywhere}
-.ib .pr-terms small{font-size:14px;font-weight:450;line-height:19px;color:var(--muted);letter-spacing:-.012em}
-.ib .pr-terms strong{font-size:16px;line-height:22px;font-weight:620;letter-spacing:-.028em;margin-top:4px}
-.ib .pr-terms>svg{justify-self:center;color:var(--muted)}
 .ib .pr-full{margin:0 0 12px}
 .ib .pr-full .pr-panel{padding:0}
-.ib .pr-full .pr-terms{background:var(--ib-strip);padding:16px 18px;border-radius:16px;mask:radial-gradient(circle 7px at left center,transparent 95%,black) left/51% 100% no-repeat,radial-gradient(circle 7px at right center,transparent 95%,black) right/51% 100% no-repeat}
-.ib .pr-full .pr-terms small,.ib .pr-full .pr-terms>svg{color:var(--ib-label)}
 .ib .pr-planActions{gap:8px}
 .ib .pr-action,.ib .pr-link{gap:6px;min-height:44px;padding:8px 12px;font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:20px}
 .ib .pr-action{background:var(--soft);border-radius:24px;justify-content:center;flex:1}
@@ -1574,7 +1583,6 @@ body{min-height:100vh;min-height:100dvh}
 .ib .ib-unread{flex-shrink:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--badge) 10%,transparent)}
 .ib .ib-compose .ib-propose{color:var(--ink);border:1px solid var(--line);background:var(--surface)}
 .ib .ib-thread:has(.pr-room){overflow-anchor:none}
-.ib .ib-step{margin-top:16px}
 .ib-dialog.pr-dialog{overscroll-behavior:contain}
 .ib-dialog.pr-dialog textarea{min-height:72px;margin-top:6px;resize:vertical}
 .ib-dialog.pr-dialog .btn{font-size:15px;font-weight:600;letter-spacing:-.02em}
@@ -1584,13 +1592,13 @@ body{min-height:100vh;min-height:100dvh}
 @media (max-width:365px){
   .ib .pr-card,.ib .pr-toggle{gap:8px;padding:10px 12px}
   .ib .pr-card img,.ib .pr-card>i,.ib .pr-emblem{width:36px;height:36px}
-  .ib .pr-terms{gap:6px}.ib .pr-full .pr-terms{padding:12px}
   .ib .pr-action{font-size:14px;padding-inline:8px}
   .ib-dialog.pr-dialog{padding:18px}
 }
 @media (max-height:520px){
   .ib .pr-toggle{padding-block:6px;min-height:48px}
-  .ib .pr-toggle .pr-meter{display:none}
+  .ib .pr-toggle .pr-meter,.ib .pr-swap .pr-terms{display:none}
+  .ib .pr-toggle.pr-swap{grid-template-columns:minmax(0,1fr) 20px}
   .ib .pr-room:not(.pr-full) .pr-panel{max-height:clamp(72px,calc(100dvh - 264px),180px)}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -1637,26 +1645,26 @@ body{min-height:100vh;min-height:100dvh}
 :root[data-tone=dark]{--paper-soft:#242721}
 #app :is(.tabs,.ib-tabs) button{font-feature-settings:"ss01" 1}
 #app .tabs{margin-bottom:10px}
-#app .tabs:has(+.luIntro){margin-bottom:4px}
-#app .tabs button.active::after,.ib .ib-tabs button[aria-current]::after{
- height:7px;transform:rotate(-1.7deg);border-radius:100% 15% 90% 20%;
- clip-path:polygon(0 26%,42% 0,95% 16%,100% 78%,65% 58%,19% 93%,4% 100%);
+#app .tabs:has(+.luIntro){margin-bottom:0}
+#app .tabs button:not(.filterBtn){min-height:44px}
+#app .tabs button.active::after,#app .ib .ib-tabs button[aria-current]::after{
+ height:2.5px;bottom:1px;transform:none;border-radius:4px;
+ clip-path:none;background:var(--ink)
 }
-#app .tabs .filterBtn.on{color:var(--ink-print);background:var(--stamp)}
+#app .tabs .filterBtn.on{color:var(--bg);background:var(--ink)}
+#app[data-screen=feed]{--header-h:calc(56px + env(safe-area-inset-top,0px))}
 /* A compact, personalised doorway to mutual projects. */
 .luStamp{display:inline-grid;flex:none;width:56px;aspect-ratio:1;align-self:center;pointer-events:none;transform-origin:54% 92%}
 .luStamp svg{width:100%;height:100%;display:block;overflow:visible}
 :root[data-tone=dark] .luStamp{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff9)}
 .luIntro,.luNote,.luReason,.luPick{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-width:0}
-.luIntro{position:relative;min-height:67px;padding:2px 0 0;gap:8px;isolation:isolate}
-.luIntro .luStamp{width:67px;align-self:flex-end;margin-left:-5px}
-.luWords{min-width:0;flex:1;padding-bottom:3px}
-.luWords b,.luWords small,.luPick :is(b,small){display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-.luWords b{font-size:21px;font-weight:720;letter-spacing:-.05em;line-height:1.2}
-.luWords small{color:var(--muted);font-size:14px;letter-spacing:-.025em;line-height:20px;margin-top:1px}
-.luIntro>svg{color:var(--ink);flex:none}
-.luFaces{display:flex;align-items:center;padding-left:9px}
-.luFaces .avatar{margin-left:-9px;box-shadow:0 0 0 2px var(--bg)}
+.luIntro{min-height:56px;padding:5px 0 8px;gap:8px}
+.luIntro .luStamp{width:44px;margin-left:-3px}
+.luWords{min-width:0;flex:1;font-size:15px;line-height:20px;letter-spacing:-.024em;font-weight:510}
+.luWords b{font-weight:680}
+.luWords small{font-size:inherit}
+.luPick :is(b,small){display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.luIntro>svg{color:var(--muted);flex:none}
 .luNote{background:var(--paper-soft);border-radius:20px;align-items:flex-end;margin:2px auto 10px;padding:12px 15px 0 7px;overflow:hidden}
 .luNote .luStamp{width:74px;align-self:flex-end}
 .luNote p,.luReason p{font-size:15px;line-height:21px;letter-spacing:-.015em;margin:0;padding:0 0 12px}
@@ -1690,17 +1698,21 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
 .credited .postTop .who .avatar{width:36px;height:36px;box-shadow:0 0 0 1.5px #fff}
 .credited .postTop .who b,.credited .postTop .who small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
 .credited .postTop .who b{font-size:15px;font-weight:680;line-height:20px}
-.credited .postTop .who small{font-size:12px;line-height:16px;letter-spacing:-.01em}
+.credited .postTop .who small{font-size:13px;line-height:18px;font-weight:500;letter-spacing:-.012em}
 #app .post .mediaFrame :is(.cover,.typeCover){border-radius:var(--card-edge) var(--card-edge) 0 0}
 #app .post.details .mediaFrame{margin-bottom:0}
 #app .post .mediaFrame+.ticket{border-radius:0 0 var(--card-edge) var(--card-edge)}
-#app .post .credited .cover{min-height:195px;aspect-ratio:1.19}
+#app .post .credited .cover{
+ min-height:202px;aspect-ratio:1.18;
+ max-height:max(202px,calc(100svh - var(--header-h) - var(--nav-h) - 394px))
+}
 #app .post .credited:has(.longName) .cover{min-height:242px}
 #app .post .credited .overlay{
  padding:16px 18px 17px;
- background:linear-gradient(180deg,#0b0c11bf 0,#0b0c1170 46px,transparent 95px),
- linear-gradient(0deg,#070911ce 0,#0b0c1254 33%,transparent 62%)
+ background:linear-gradient(180deg,#070811c9 0,#090a1299 48px,transparent 100px),
+ linear-gradient(0deg,#070911e5 0,#0b0c126b 31%,transparent 58%)
 }
+.projectSubtitle{font-size:16px;font-weight:510;line-height:21px;letter-spacing:-.018em;text-wrap:pretty;margin-top:3px}
 #app .post .coverPin{z-index:2;background:#17181961;color:white;border:1px solid #ffffff73}
 #app .typeCover+.coverPin{background:#fffc;color:var(--ink-print);border-color:#191b1919}
 #app .post .coverPin.saved{background:var(--stamp);border-color:transparent;color:var(--ink-print)}
@@ -1710,18 +1722,25 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
 .post .ticket.swapTicket i svg{width:20px;height:22px}
 .post .ticket.swapTicket strong{font-size:clamp(16px,4.6cqw,20px);line-height:1.2;font-weight:710;letter-spacing:-.045em}
 .post .ticket.swapTicket small{font-weight:510;line-height:17px}
-.projectFoot{display:flex;gap:10px;align-items:center;margin-top:14px}
+/* Keep the ticket, explanation and action on the same piece of paper. */
+#app .post.cleanPost{
+ margin:0 0 22px;padding:0;border:0;border-radius:var(--card-edge);background:var(--surface);
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent),0 4px 12px -6px #13140918
+}
+#app .cleanPost>.postTop{margin:0;padding:12px 16px}
+#app .cleanPost>.postTop+.mediaFrame .typeCover{border-radius:0}
+#app .cleanPost .mediaFrame+.ticket{border-radius:0}
+.projectBody{padding:14px 16px 16px}
+.projectBody .postText{margin:0;font-size:15px;line-height:21px;letter-spacing:-.015em}
+.projectFoot{display:flex;gap:10px;align-items:center;margin-top:15px}
 #app .projectFoot>.postActions{flex:1;min-width:0;margin:0}
 .projectFoot>.iconBtn{height:48px;width:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
 #app .postActions [data-do=want]{flex-direction:row-reverse;gap:8px}
-#app .postActions [data-do=want] svg{color:var(--stamp);stroke-width:2.5}
-#app .postActions [data-do=want]:hover svg,:root[data-tone=dark] #app .postActions [data-do=want] svg{color:currentColor}
-.post .skillMatch{margin:4px 0}
-.post .skillMatch summary .skillLead{font-weight:650}
-.post .skillMatch .skillHint{font-size:14px}
-.post .skillMatch summary .skillLead svg{stroke-width:2}
-.post .skillMatch[open]+.postText{border:0}
-.post .skillMatch+.postText{font-size:15.5px;line-height:22px}
+#app .postActions [data-do=want] svg{color:currentColor;stroke-width:2.2}
+.projectBody .skillMatch{margin:0 0 10px}
+.projectBody .skillMatch+.postText{border:0;padding:0}
+.post .skillMatch summary .skillLead{font-weight:610;letter-spacing:-.023em;color:var(--ink)}
+.post .skillMatch summary .skillLead svg{stroke-width:2.2;color:var(--success)}
 #app .workPair .swapTicket{background:var(--paper-soft);color:var(--ink)}
 #app .workPair .swapTicket i{background:var(--stamp);color:var(--ink-print)}
 #app .workRow .workLink :is(img,video,.printMark){width:82px;height:83px;border-radius:18px}
@@ -1734,13 +1753,6 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
 #app .filmSkills svg:first-of-type{color:var(--ink-print)}
 #app .filmLike[aria-pressed=true] svg,#app .filmLove svg,#app .filmSave.saved svg{color:var(--stamp)}
 #app .filmTime{background:var(--stamp)}
-#app .ib .ib-request .ib-ticket{
- --ib-label:#493408;--ib-strip:var(--stamp);grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);color:var(--ink-print);border-radius:18px;min-height:76px;
- background:var(--stamp)
-}
-#app .ib .ib-request .ib-ticket>svg{color:var(--stamp);background:var(--ink-print);padding:7px;border-radius:50%;box-sizing:content-box}
-#app .ib .ib-request .ib-ticket strong{font-size:17px;letter-spacing:-.04em;font-weight:680;overflow-wrap:anywhere}
-#app .ib .ib-request .ib-ticket small{font-size:13px;font-weight:500;line-height:17px}
 
 /* The plus is always in the same mango button. All four destinations stay named. */
 @container layout (max-width:699px){
@@ -1748,7 +1760,7 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
   border-radius:27px;box-shadow:0 6px 25px -6px #191b1926,0 1px 5px #191b1908;
   -webkit-backdrop-filter:none;backdrop-filter:none}
  #nav::before{width:min(55px,calc(var(--slot) - 5px));height:51px;border-radius:17px;
-  background:color-mix(in srgb,var(--mango) 19%,var(--surface))}
+  background:var(--soft)}
  #nav .navlink{gap:4px;font-size:11px}
  #nav .navlink svg{width:23px;height:23px;stroke-width:1.75}
  #nav .navlink.inSection{color:var(--ink)}
@@ -1765,16 +1777,24 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
  #nav .navPlus.inSection>span{transform:none;background:var(--ink-print);color:var(--stamp)}
  #nav .navPlus.inSection>span>svg{transform:none}
  #nav .navlink sup,#nav .navlink.inSection sup{top:3px;left:calc(50% + 6px);transform:none}
- #app:not(.thread) #content{padding-bottom:18px}
+ #app:not(.thread,.cinemaMode)::after{
+  content:"";position:fixed;z-index:8;pointer-events:none;bottom:0;left:0;right:0;
+  width:100cqw;max-width:640px;margin:auto;height:calc(var(--nav-h) + 32px);
+  background:linear-gradient(transparent,var(--bg) 42px,var(--bg))
+ }
+ #app:not(.thread) #content{padding-bottom:38px}
  #app.cinemaMode #content{padding-bottom:0}
 }
 @container layout (max-width:355px){
- .luIntro .luStamp{width:57px}
- #app .ib .ib-request .ib-ticket strong{font-size:15px}
- .luIntro .luFaces .avatar{width:26px;height:26px}
- .luIntro .luFaces .avatar:nth-child(n+3){display:none}
- .luIntro .luWords small{font-size:13px}
- .luIntro .luWords b{font-size:19px}
+ .luIntro .luStamp{width:38px}
+ .luWords,.projectSubtitle{font-size:14px}
+ .projectBody{padding:12px}
+ .projectFoot{gap:7px}
+ #app .post .projectFoot .btn{font-size:15px;padding-inline:8px}
+ .credited .postTop .who{gap:7px}
+ .credited .postTop .who small{font-size:12.5px}
+ #app .mediaFrame.credited .postTop{left:10px;right:58px}
+ .credited .postTop .who .avatar{width:32px;height:32px}
  #app .post .ticket.swapTicket{padding-inline:15px;gap:7px}
  #app .post .ticket.swapTicket small{font-size:12px}
  #app .post .ticket.swapTicket i{width:31px;height:31px}
@@ -1786,11 +1806,16 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
  #app .workRow .workLink strong{font-size:20px;line-height:23px}
 }
 @media (max-height:700px){
- .luIntro{min-height:54px}
- .luIntro .luStamp{width:54px}
+ .luIntro{min-height:48px;padding-block:4px 6px}
+ .luIntro .luStamp{width:38px}
  .credited .cover img{object-position:center 25%}
- #app .post .credited .cover{min-height:184px}
+ #app .post .credited .cover{min-height:182px;max-height:clamp(182px,calc(100svh - 470px),220px)}
  #app .post .credited:has(.longName) .cover{min-height:220px}
+ #app .post .credited .overlay{padding-bottom:12px}
+ #app .cleanPost .ticket.swapTicket{min-height:66px}
+ .post .cover .projectName.editorial{font-size:42px}
+ .projectBody{padding-block:11px 12px}
+ .projectFoot{margin-top:11px}
 }
 @media (prefers-reduced-motion:no-preference){
  .luIntro .luStamp{animation:luHello .65s .08s cubic-bezier(.27,.75,.44,1) both}
@@ -1836,11 +1861,12 @@ body>#notice:not([hidden]):has(.luStamp){top:calc(6px + env(safe-area-inset-top,
  display:flex;align-items:center
 }
 .pwAccess span{
- color:var(--ink-print);background:var(--mango);
- padding:0 12px 0 9px;min-height:31px;border-radius:20px;gap:4px;
- font-size:15px;line-height:20px;font-weight:720;letter-spacing:-.03em
+ color:var(--ink);background:var(--soft);
+ padding:0 11px 0 9px;min-height:30px;border-radius:20px;gap:4px;
+ font-size:14px;line-height:20px;font-weight:660;letter-spacing:-.025em
 }
-.pwAccess span svg:first-child{width:16px;height:16px}
+.pwAccess span svg:first-child{width:14px;height:14px}
+.pwAccess:is(:focus-visible,:hover) span{background:var(--line)}
 .pwAccess span svg:nth-child(2){stroke-width:3}
 @container layout (max-width:357px){
  #app[data-screen=feed] #top .brand{width:108px;min-width:0}
@@ -2778,10 +2804,10 @@ window.Cloud = (() => {
   const offers = [
     {id:'nebenan',goal:'Die erste Szene für die Werkschau schneiden.',owner_id:'mila',project:'Nebenan',context:'study',category:'Filmstudio',gives:'filmschnitt',wants:'programmieren',
       title:'2 Kurzfilme',wanted:'1 Website',mode:'both',media:'hero',
-      description:'Für unsere Werkschau will ich zeigen, wo in Berlin wir die Filme gedreht haben.'},
+      description:'Website für unsere Werkschau\nAuf einer Karte möchte ich zeigen, wo wir in Berlin gedreht haben.'},
     {id:'frequenz',team_open:true,owner_id:'nico',project:'Frequenz',context:'study',category:'Plattencover',gives:'design',wants:'fotografie',
       title:'Ein Cover für deine Single',wanted:'Fünf Bandfotos',mode:'campus',media:'frequenzPoster',
-      description:'Für meine Semesterarbeit begleite ich eine Berliner Band vom Proberaum bis zum ersten Auftritt.'},
+      description:'Bandfotos für ein Plattencover\nIch begleite eine Berliner Band vom Proberaum bis zum ersten Auftritt. Uns fehlen noch die Fotos für das Cover.'},
     {id:'frequenz-reel',owner_id:'nico',project:'Frequenz',context:'study',category:'Illustration',gives:'illustration',wants:'fotografie',
       title:'Vom Beat zum Cover',wanted:'Porträts im Proberaum',mode:'campus',media:'frequenz',poster:'frequenzPoster',reel:true,
       description:'So wird aus einer Skizze ein Plattencover. Für die nächste Ausgabe fehlen mir noch Porträts der Band.'},
@@ -4103,9 +4129,9 @@ window.entry={start};
     function request(r){
       const {s,sent,mine,theirs,blocked}=r;
       const active=r.contact?(!s.offer_id||!!theirs?.active):mine?.active!==false&&theirs?.active!==false;
-      const terms=blocked||r.contact?'':'<span><small>Du bietest</small><strong>'+esc(skill(mine))+'</strong></span>'+
-        icon('swap',20)+'<span><small>Du suchst</small><strong>'+esc(skill(theirs))+'</strong></span>';
-      const ticket=blocked||r.contact?'':theirs?.private_for?'<div class="ib-ticket">'+terms+'</div>':button('offer',s.id,terms,'ib-ticket');
+      const terms=blocked||r.contact?'':window.swapRoom.ticket(S,mine.title||skill(mine),theirs.title||skill(theirs));
+      const ticket=!terms||theirs.private_for||!active?terms:button('offer',s.id,
+        '<span class="ib-offerTitle">'+esc(theirs.project||'Zum Projekt')+icon('chevronRight',16)+'</span>'+terms,'ib-offerLink');
       const context=r.contact?contactOrigin(S,r):ticket+
         (blocked||!active?'<p class="ib-caption">Dieses Angebot ist nicht mehr verfügbar.</p>':'');
       const card=r.contact?'<article class="ib-request ib-contact-request" data-contact="'+esc(s.id)+'">':'<article class="ib-request">';
@@ -4174,8 +4200,9 @@ window.entry={start};
     const review=!done?'':rating?'<p class="ib-rating">Deine Bewertung · '+esc(rating.stars)+' von 5</p>':
       !blocked&&S.rate?button('rate',s.id,'Swap bewerten'):'';
 
-    const step=(title,value,delivered,confirmed,author)=>'<section class="ib-step"><div><strong>'+esc(title)+'</strong><span'+(confirmed?' class="ok"':'')+'>'+(confirmed?'Bestätigt':delivered?'Übergeben':'Offen')+'</span></div>'+
-      '<p class="pr-step-text">'+esc(value||'')+'</p>'+deliveryLine(S,row,delivered,author)+'</section>';
+    const step=(title,delivered,confirmed,author)=>'<section class="ib-step"><div><strong>'+esc(title)+'</strong><span'+(confirmed?' class="ok"':'')+'>'+
+      icon(confirmed?'circleCheck':delivered?'check':'clock',16)+(confirmed?'Bestätigt':delivered?'Übergeben':'Offen')+'</span></div>'+
+      deliveryLine(S,row,delivered,author)+'</section>';
     const help=done?'Ihr habt beide den Empfang bestätigt.':blocked?'Dieser Kontakt ist nicht mehr verfügbar.':
       !active?'Diese Vereinbarung ist beendet.':
       !out?'Lade dein Ergebnis hoch oder halte fest, was du persönlich übergeben hast.':
@@ -4185,7 +4212,7 @@ window.entry={start};
     el.innerHTML='<section class="ib-detail"><div class="ib-hero '+(done?'complete':'')+'"><div><p>'+esc(name)+'</p><h2>'+esc(state)+'</h2></div><span class="ib-lu" aria-hidden="true">'+setupLu(done?7:s.status==='cancelled'?6:3,4.52)+'</span></div>'+
       '<p class="ib-hint">'+help+'</p>'+
       (!blocked&&mine&&theirs?'<section class="pr-room pr-full" aria-label="Projektübersicht"></section>':'')+
-      step('Du übernimmst',mine?.title,out,ack,S.uid)+step(name+' übernimmt',theirs?.title,received,ok,partner)+
+      '<div class="ib-handoffs">'+step('Deine Übergabe',out,ack,S.uid)+step('Von '+name,received,ok,partner)+'</div>'+
       '<div class="ib-options">'+(active&&!out?button('deliver',s.id,'Deinen Teil übergeben','btn primary'):'')+
       (active&&out&&received&&!ok?button('confirm',s.id,'Empfang bestätigen','btn primary'):'')+
       (active&&out&&!ack?button('deliver',s.id,'Übergabe ändern'):'')+
@@ -4708,7 +4735,7 @@ function updateNavigation(page,count){
   nav.style.setProperty('--tab-count',mobileDestinations.length);
  }
  const current=page==='offer'?'feed':page;
- const section=({saved:'feed',settings:'profile'})[current]||current;
+ const section=({saved:'profile',settings:'profile'})[current]||current;
  nav.style.setProperty('--tab-index',mobileDestinations.findIndex(([op])=>op===section));
  for(const item of nav.querySelectorAll('.navlink')){
   const op=item.dataset.do;
@@ -4738,7 +4765,7 @@ function navigation(){
  const theirs=sw&&profile(sw.sender===uid?sw.recipient:sw.sender);
  const title=({feed:'Entdecken',inbox:thread?(tab==='swaps'?'Euer Swap':theirs?.display_name||'Chat'):tab==='swaps'?'Swaps':'Inbox',create:tab==='reel'?'Neues Reel':'Neues Projekt',reels:'Reels',saved:'Gemerkt',offer:offer(id)?.category||'Projekt',profile:id&&id!==uid?'Tauschprofil':'Mein Profil',settings:'Einstellungen'})[page];
  const showBack=thread||['settings','offer','create','saved'].includes(page)||page==='profile'&&id&&id!==uid;
- const tools=page==='feed'?SwapPlus.header()+search+pin:page==='inbox'&&!id?(tab==='swaps'?'':launchPill('swaps','Swaps','swap'))+search+ib('refresh','Aktualisieren','refresh'):page==='profile'?(!id||id===uid?ib('edit','Profil bearbeiten','userRoundPen'):'')+ib('menu','Menü','more',id||uid):page==='reels'?ib('newReel','Reel erstellen','plus'):page==='create'?artAssets.symbol:page==='saved'?search:page==='offer'&&offer(id)&&!offer(id).private_for?ib('offerMenu','Weitere Aktionen','more',id):'';
+ const tools=page==='feed'?SwapPlus.header()+search:page==='inbox'&&!id?(tab==='swaps'?'':launchPill('swaps','Swaps','swap'))+search+ib('refresh','Aktualisieren','refresh'):page==='profile'?(!id||id===uid?pin+ib('edit','Profil bearbeiten','userRoundPen'):'')+ib('menu','Menü','more',id||uid):page==='reels'?ib('newReel','Reel erstellen','plus'):page==='create'?artAssets.symbol:page==='saved'?search:page==='offer'&&offer(id)&&!offer(id).private_for?ib('offerMenu','Weitere Aktionen','more',id):'';
  byId('top').innerHTML=`${showBack?ib('back','Zurück','arrowLeft'):''}${page==='feed'?`<button class="brand" ${act('feed')}>${artAssets.logo}</button>`:''}<h1 class="${page==='feed'?'desktopHeading':thread?'threadTitle':''}">${esc(title)}</h1><div class="toolset">${tools}</div>`;
  searchBox();rail()
 }
@@ -4756,7 +4783,7 @@ function rail(){
  `<div class="railGroup"><div class="sectionTitle spread"><h2>Meine Swaps</h2>${ib('swaps','Alle Swaps','arrowRight')}</div>${active.length?active.slice(0,3).map(s=>{const p=profile(s.sender===uid?s.recipient:s.sender);return `<button class="miniPost" ${act('swap',s.id)}>${avatar(p,36)}<span class="grow"><strong>${esc(p?.display_name||'Swap')}</strong><small>${esc(offer(s.sender===uid?s.theirs:s.mine)?.title)}</small></span>${icon('chevronRight',16)}</button>`}).join(''):'<p class="muted">Sobald ihr euch einig seid, findest du euren Swap hier.</p>'}</div><div class="railGroup">${menu('weekly','Wochencheck','calendarDays')}${menu('shareMine','Tauschkarte erstellen','share')}${menu('saved','Gemerkt','bookmark')}</div>`
 }
 function reelBlock(){
- const rows=data.offers.filter(o=>o.reel&&o.active&&o.mediaUrl).slice(0,2);
+ const rows=data.offers.filter(o=>o.reel&&o.active&&o.mediaUrl&&!o.private_for).slice(0,2);
  return !rows.length?'':`<section class="railGroup"><div class="sectionTitle spread"><h2>Reels</h2><button class="inline" ${act('reels')}>Alle ansehen ${icon('chevronRight',16)}</button></div><div class="reelGrid">${rows.map(o=>`<button class="reelCard" ${act('reels',o.id)}>${o.posterUrl?`<img src="${esc(o.posterUrl)}" alt="">`:`<video muted playsinline preload="metadata" src="${esc(o.mediaUrl)}#t=0.1"></video>`}<span class="reelTitle">${icon('play',14)}<span>${esc(o.project||o.title)}</span></span></button>`).join('')}</div></section>`
 }
 
@@ -4775,6 +4802,8 @@ function feed(){
  const tabs=pins?'':`<div class="tabs">${[['forYou','Für dich'],['projects','Projekte'],['people','Talente']].map(([k,t])=>`<button ${act('tab',k)} class="${tab===k?'active':''}" aria-pressed="${tab===k}">${t}</button>`).join('')}<button class="filterBtn ${mode||onlyFits||direction||extra?'on':''}" aria-label="Filter" ${act('filter')}>${icon('filter',20)}</button></div>`;
  const list=findResults({q,tab,extra,d:pins?'':direction,m:mode,f:onlyFits,scope:pins?'':route.scope,team:people&&route.team},pins);
  const ctx=discoveryContext(); if(!pins)rankDiscovery(list,people,ctx);
+ const personal=tab==='forYou'&&!q&&!pins&&!route.search&&!mode&&!onlyFits&&!direction&&!extra&&list.length;
+ const picks=personal?luSelection(list,ctx):[];
  let body='';
  if(!list.length){
  if(q)body=empty('Keine Treffer','Versuch es mit einem anderen Skill oder Namen.',btn('clear','Suche leeren','','secondary'),`<img src="${artAssets.lost}" alt="">`);
@@ -4782,8 +4811,15 @@ function feed(){
  else if(mode||onlyFits||direction||extra||route.scope||route.team)body=empty('Keine passenden Treffer','Mit weniger Filtern siehst du mehr Projekte.',btn('reset','Filter zurücksetzen'));
  else body=empty('Dein erster Swap','Woran arbeitest du gerade? Zeig, was du kannst und wobei du Unterstützung suchst.',mine().length?btn('shareMine','Tauschkarte erstellen'):btn('create','Projekt erstellen'),setupLu(3,4.52))+`<div class="stack">${mine().map(mini).join('')}${btn('newReel','Reel erstellen','','secondary','reel')}</div>`;
  }else if(people)body=list.map(p=>talentEntry(p,ctx)).join('');
- else body=list.map((o,i)=>post(o,false,ctx)+(i===0&&!pins&&!q&&tab==='forYou'?`<div class="mobileReels">${reelBlock()}</div>`:'')).join('');
- const welcome=tab==='forYou'&&!q&&!pins&&!route.search&&!mode&&!onlyFits&&!direction&&!extra&&list.length?luIntro(list,ctx):'';
+ else if(personal){
+  // The first projects follow Lu's shortlist in order, even when a time conflict lowers a score.
+  const first=picks.slice(0,3).map(({o})=>o);
+  if(!first.length)first.push(list[0]);
+  const clips=list.some(o=>!o.reel)?reelBlock():'';
+  const cards=items=>items.map(o=>post(o,false,ctx)).join('');
+  body=cards(first)+(clips?`<div class="mobileReels">${clips}</div>`:'')+cards(list.filter(o=>!first.includes(o)));
+ }else body=list.map(o=>post(o,false,ctx)).join('');
+ const welcome=personal?luIntro(picks,ctx):'';
  root.innerHTML=tabs+welcome+contextsBar(list.length)+(!pins&&(onlyFits||mode||direction||extra)?`<button class="chip" ${act('reset')}>${[dirNames[direction],modeText[mode],onlyFits?'Passende Skills':'',esc(SwapPlus.describe(extra))].filter(Boolean).join(' · ')} ${icon('x',16)}</button>`:'')+body;
 }
 function settings(){
@@ -5048,6 +5084,15 @@ function listedProject(o,ctx){
  ${discoveryTeam(o)}
  <div class="workPair">${exchangeTicket(o)}${discoveryWhy(o,false,ctx)}${actions(o,true)}</div></article>`;
 }
+// A short standalone opening line can caption a photo without adding a required field.
+function coverCopy(o){
+ const text=(o.description||'').trim();
+ const split=text.indexOf('\n');
+ if(o.mediaUrl&&!o.reel&&split>0&&split<=42&&titleOf(o).length<=14){
+  return {subtitle:text.slice(0,split).trim(),body:text.slice(split+1).trim()};
+ }
+ return {subtitle:'',body:text};
+}
 function post(o,detail=false,ctx=discoveryContext()){
  if(!detail&&route.page==='feed'&&route.tab==='projects')return listedProject(o,ctx);
  const p=ctx.people.get(o.owner_id),own=o.owner_id===uid,project=esc(titleOf(o)),cat=esc(detail?stageLabel(o):o.category||label(o.gives));
@@ -5057,15 +5102,21 @@ function post(o,detail=false,ctx=discoveryContext()){
  const byline=`<div class="spread postTop">${who(p,credit)}${detail?ib('pin',saved(o.id)?'Nicht mehr merken':'Merken','bookmark',o.id,saved(o.id)?'saved':''):overlayAuthor?'':ib('offerMenu','Weitere Aktionen','more',o.id)}</div>`;
  const title=`<span class="projectName ${art?'editorial':''} ${titleOf(o).length>14?'longName':''}">${project}</span>`;
  const picture=o.reel?`<video muted playsinline preload="${o.posterUrl?'none':'metadata'}" poster="${esc(o.posterUrl)}" src="${esc(o.mediaUrl)}#t=0.1"></video><span class="coverPlay">${icon('play')}</span>`:`<img src="${esc(o.mediaUrl)}" loading="lazy" decoding="async" alt="">`;
- const visual=o.mediaUrl?`${picture}<span class="overlay"><span class="creditLine">${cat}</span>${title}</span>`:`<span class="eyebrow">${cat}</span><strong>${project}</strong>`;
+ const {subtitle,body}=coverCopy(o);
+ const heading=subtitle?`${title}<span class="projectSubtitle">${esc(subtitle)}</span>`:`<span class="creditLine">${cat}</span>${title}`;
+ const visual=o.mediaUrl?`${picture}<span class="overlay">${heading}</span>`:`<span class="eyebrow">${cat}</span><strong>${project}</strong>`;
  const tag=detail&&(!o.reel||!o.active)?'div':'button';
  const pin=detail||own?'':ib('pin',saved(o.id)?'Nicht mehr merken':'Merken','bookmark',o.id,'coverPin '+(saved(o.id)?'saved':''));
- const media=`<div class="mediaFrame${overlayAuthor?' credited':''}">${overlayAuthor?byline:''}<${tag} class="${o.mediaUrl?'cover':'typeCover'}" ${tag==='button'?act(o.reel&&o.active?'reels':'offer',o.id)+' aria-label="'+project+' öffnen"':''}>${visual}</${tag}>${pin}</div>`;
- const copy=o.description?`<p class="postText">${esc(o.description)}</p>`:'';
+ const media=`<div class="mediaFrame${overlayAuthor?' credited':''}">${overlayAuthor?byline:''}<${tag} class="${o.mediaUrl?'cover':'typeCover'}" ${tag==='button'?act(o.reel&&o.active?'reels':'offer',o.id)+' aria-label="'+project+(subtitle?' · '+esc(subtitle):'')+' öffnen"':''}>${visual}</${tag}>${pin}</div>`;
+ const copy=body?`<p class="postText">${esc(body)}</p>`:'';
  const match=discoveryWhy(o,detail,ctx);
- if(!detail)return `<article class="post cleanPost" data-context="${contextFor(o)}">${overlayAuthor?'':byline}${media}${exchangeTicket(o)}${match}${copy}${discoveryTeam(o)}<div class="projectFoot">${actions(o,true)}${overlayAuthor?ib('offerMenu','Weitere Aktionen','more',o.id):''}</div></article>`;
+ if(!detail)return `<article class="post cleanPost" data-context="${contextFor(o)}">
+  ${overlayAuthor?'':byline}${media}${exchangeTicket(o)}
+  <div class="projectBody">${match}${copy}${discoveryTeam(o)}
+   <div class="projectFoot">${actions(o,true)}${overlayAuthor?ib('offerMenu','Weitere Aktionen','more',o.id):''}</div>
+  </div></article>`;
  return `<article class="post details" data-context="${contextFor(o)}">${media}${exchangeTicket(o)}${byline}
- ${o.description?`<p class="detailDescription">${esc(o.description)}</p>`:''}
+ ${body?`<p class="detailDescription">${esc(body)}</p>`:''}
  ${o.goal?`<div class="weekTarget">${icon('calendarDays',18)}<div><strong>Diese Woche</strong><p>${esc(o.goal)}</p></div></div>`:''}
  ${discoveryTeam(o)}
  ${own?btn('weekly','Privater Wochencheck',o.id,'secondary full','calendarDays'):match||availability(o)}
@@ -6312,17 +6363,43 @@ function rankDiscovery(list,people,ctx=discoveryContext()){
  list.sort((a,b)=>scores.get(b.id)-scores.get(a.id));
  return list;
 }
+// Pair short common skills in plain language. Free-form skills keep their labels.
+const skillVerbs=new Map([
+ ['programmieren',['programmierst','programmiert']],
+ ['fotografie',['fotografierst','fotografiert']],
+ ['filmschnitt',['schneidest Filme','schneidet Filme']],
+ ['videodreh',['filmst','filmt']],
+ ['texten',['schreibst Texte','schreibt Texte']],
+ ['illustration',['illustrierst','illustriert']],
+ ['webdesign',['gestaltest Websites','gestaltet Websites']],
+ ['lektorat',['lektorierst','lektoriert']]
+]);
+function matchLine(o,name){
+ const mine=skillVerbs.get(o.wants)?.[0]||'bietest '+label(o.wants);
+ const theirs=skillVerbs.get(o.gives)?.[1]||'bietet '+label(o.gives);
+ return `Du ${mine}, ${name} ${theirs}.`;
+}
+function matchTime(s){
+ if(s.placeConflict)return 'Ort abstimmen';
+ if(s.timeConflict)return 'Zeit abstimmen';
+ const days=s.days.map(n=>SetupState.days[n]);
+ if(days.length&&s.slots.length){
+  const when=days.length===7?'täglich':days.length>3?`an ${days.length} Tagen`:
+    days.length===1?days[0]:days.slice(0,-1).join(', ')+' & '+days.at(-1);
+  return 'Gemeinsam frei · '+when;
+ }
+ return 'Termin noch offen';
+}
 function discoveryWhy(o,detail=false,ctx){
  const {person,reciprocal,strong,schedule:s}=discoveryMatch(o,ctx);
  if(!reciprocal)return '';
- const name=person.display_name?.split(' ')[0]||'Dein Gegenüber';
- const hint=s.placeConflict?'Ort abstimmen':s.timeConflict?'Zeit abstimmen':
-    s.days.length&&s.days.length<=3?s.days.map(n=>SetupState.days[n]).join(' · '):
-    s.slots.length===1?SetupState.summary({days:[],slots:s.slots}):'Warum?';
- const lead=strong?'Perfekter Swap':'Skills passen';
+ const name=person.display_name?.trim().split(/\s+/)[0]||'dein Gegenüber';
+ const lead=detail?'Eure Skills ergänzen sich':matchLine(o,name);
+ const reason=detail?`<div class="luReason">${luStamp(strong?'happy':'idle')}<p>Du bietest <b>${esc(label(o.wants))}</b> und suchst <b>${esc(label(o.gives))}</b>. Bei ${esc(name)} ist es genau umgekehrt.</p></div>`:'';
  return `<details class="skillMatch"${detail?' open':''}>
- <summary><span class="skillLead">${icon('circleCheck',17)}${lead}</span><span class="skillHint">${esc(hint)}</span>${icon('chevronDown',16)}</summary>
- <div class="skillReason"><div class="luReason">${luStamp(strong?'happy':'idle')}<p>Du bietest <b>${esc(label(o.wants))}</b> und suchst <b>${esc(label(o.gives))}</b>. Bei ${esc(name)} ist es genau umgekehrt.</p></div>${discoveryAvailability(s)}</div>
+ <summary><span class="skillLead">${icon('circleCheck',17)}${esc(lead)}</span>
+ <span class="skillHint">${icon(s.placeConflict?'mapPin':'calendarDays',16)}${esc(matchTime(s))}</span>${icon('chevronDown',16)}</summary>
+ <div class="skillReason">${reason}${discoveryAvailability(s)}</div>
  </details>`;
 }
 function discoveryTeam(o){
@@ -6439,7 +6516,7 @@ function createWizard(){
     <p class="fieldHint" id="wzFileInfo" role="status"></p>
     <button id="wzOptimize" type="button" class="wzLink" hidden></button>
    </div>
-   <label>Über dein Projekt · optional<textarea name="description" rows="3" placeholder="Was möchtest du erreichen, bis wann und mit wem?" maxlength="2500"></textarea></label>
+   <label>Über dein Projekt · optional<textarea name="description" rows="3" placeholder="Website für unsere Werkschau&#10;Was möchtest du erreichen, bis wann und mit wem?" maxlength="2500"></textarea></label>
    <div class="pairGrid">
     <label>Bereich<select name="context">${Object.entries(topics).map(([v,n])=>`<option value="${v}" ${starter===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
     <label>Zusammenarbeit<select name="mode">${Object.entries(modeText).map(([v,s])=>`<option value="${v}" ${person.mode===v?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
@@ -6835,8 +6912,14 @@ window.swapRoom=(()=>{
   const nextWeek=()=>{const d=new Date();d.setDate(d.getDate()+7);return localDay(d)};
   const dueText=day=>new Date(day+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'});
   const progress=r=>[r.out,r.received,r.ok,r.ack].filter(Boolean).length;
-  const project=r=>r.s.role_name || (r.contact?r.theirs?.project:r.sent?r.theirs?.project:r.mine?.project) ||
-    (r.contact?r.theirs?.title:r.mine?.project||r.theirs?.project) || (r.contact?'Direktkontakt':'Euer Swap');
+  const project=r=>r.s.role_name || r.theirs?.project ||
+    (r.contact?r.theirs?.title:r.mine?.project) || (r.contact?'Direktkontakt':'Euer Swap');
+  // Both arguments are already in the viewer’s order, irrespective of who sent the request.
+  function ticket(S,mine,theirs,detail=false){
+    const side=(label,value)=>`<span><small>${label}</small><strong${detail?' class="pr-step-text"':''}>${S.esc(value||'Noch offen')}</strong></span>`;
+    return `<span class="ticket swapTicket ib-ticket">${side('Du übernimmst',mine)}
+      <i aria-hidden="true">${artAssets.symbol}</i>${side('Du bekommst',theirs)}</span>`;
+  }
   function meter(row){
     const count=progress(row);
     return `<span class="pr-meter" role="progressbar" aria-label="Übergaben und Bestätigungen" aria-valuenow="${count}" aria-valuemin="0" aria-valuemax="4" aria-valuetext="${[row.out,row.received].filter(Boolean).length} von 2 Teilen übergeben, ${[row.ok,row.ack].filter(Boolean).length} von 2 bestätigt">${[0,1,2,3].map(i=>'<i'+(i<count?' class="pr-lit"':'')+'></i>').join('')}</span>`;
@@ -6863,17 +6946,26 @@ window.swapRoom=(()=>{
     }:{[ownField]:row.mine?.title||'',[theirField]:row.theirs?.title||''};
     let plan=null,ready=false,error=false,busy=false,pending,changed=0,lastRead=0,signature='';
     const showOpen=detail||openPanels.has(key);
-    host.innerHTML=`${detail?'':`<button type="button" class="pr-toggle" aria-expanded="${showOpen}" aria-controls="pr-panel">
-      <span class="pr-emblem">${icon(contact?'chat':'swap',20)}</span>
-      <span class="pr-ref"><strong>${esc(project(row))}</strong><span class="pr-state" aria-live="polite"></span>${contact?'':meter(row)}</span>${icon('chevronDown',20)}</button>`}
+    host.innerHTML=`${detail?'':`<button type="button" class="pr-toggle${contact?'':' pr-swap'}" aria-expanded="${showOpen}" aria-controls="pr-panel">
+      ${contact?`<span class="pr-emblem">${icon('chat',20)}</span>`:''}
+      <span class="pr-ref"><strong>${esc(project(row))}</strong><span class="pr-state" aria-live="polite"></span></span>${contact?'':meter(row)}${icon('chevronDown',20)}</button>`}
       <div class="pr-panel" id="pr-panel" ${showOpen?'':'hidden'}></div>`;
     const panel=host.querySelector('.pr-panel'),toggle=host.querySelector('.pr-toggle'),state=host.querySelector('.pr-state');
     const mounted=()=>host.isConnected;
     const brief=(key,text,glyph,styles='')=>`<button type="button" class="pr-action ${styles}" data-plan="${key}">${icon(glyph,17)}${text}</button>`;
+    // Keep one ticket in the DOM. Only the expanded panel can scroll long agreements.
+    function placeTerms(){
+      if(detail||contact)return;
+      const terms=host.querySelector('.pr-terms');
+      if(!terms)return;
+      if(panel.hidden)toggle.append(terms);
+      else panel.prepend(terms);
+    }
     function open(value=true){
       if(!toggle)return;
       toggle.setAttribute('aria-expanded',String(value));
       panel.hidden=!value;
+      placeTerms();
       if(value){
         openPanels.add(key);
         if(openPanels.size>30)openPanels.delete(openPanels.values().next().value);
@@ -6892,10 +6984,6 @@ window.swapRoom=(()=>{
       if(mark===signature)return;
       signature=mark;
       const mine=plan?.[ownField]||defaults[ownField],theirs=plan?.[theirField]||defaults[theirField];
-      if(detail){
-        const terms=plan?.confirmed?[mine,theirs]:[defaults[ownField],defaults[theirField]];
-        host.closest('.ib-detail')?.querySelectorAll('.pr-step-text').forEach((el,i)=>el.textContent=terms[i]||'');
-      }
       const canApprove=editable&&plan&&!plan.confirmed&&plan.proposer===row.partner&&plan.deadline>=today;
       const isLate=active&&plan&&plan.deadline<today;
       const status=!ready?'Plan wird geladen …':error?'Plan nicht verfügbar':
@@ -6909,10 +6997,12 @@ window.swapRoom=(()=>{
         const prefix=contact?(s.role_name?'Team':s.offer_id&&row.theirs?.reel?'Reel':'Kontakt'):'';
         state.textContent=[prefix,line].filter(Boolean).join(' · ');
       }
-      const ticket=!contact||plan?`<div class="pr-terms">
-          <div><small>Du übernimmst</small><strong>${esc(mine||'Noch offen')}</strong></div>
-          ${icon('swap',17)}<div><small>${esc(other)} übernimmt</small><strong>${esc(theirs||'Noch offen')}</strong></div>
-        </div>`:'';
+      // A pending change must not silently overwrite what the two people owe each other.
+      const currentMine=plan?.confirmed?mine:defaults[ownField],currentTheirs=plan?.confirmed?theirs:defaults[theirField];
+      const terms=contact&&!plan?'':`<span class="pr-terms">${ticket(S,contact?mine:currentMine,contact?theirs:currentTheirs,detail)}</span>`;
+      const revised=!contact&&plan&&!plan.confirmed&&(mine!==currentMine||theirs!==currentTheirs)?
+        `<div class="pr-change"><b>${plan.proposer===uid?'Dein Vorschlag':'Vorschlag von '+esc(other)}</b>
+        <p>Du übernimmst <strong>${esc(mine)}</strong> und bekommst <strong>${esc(theirs)}</strong>.</p></div>`:'';
       const planInfo=error?brief('retry','Erneut laden','refresh'):!ready?'<p class="ib-caption">Plan wird geladen …</p>':
         plan?`<div class="pr-deadline ${isLate?'is-late':plan.confirmed?'is-set':''}">${icon(plan.confirmed&&!isLate?'checkCheck':'calendarDays',18)}<div>
           <time datetime="${esc(plan.deadline)}">${dueText(plan.deadline)}</time><span>${esc(status)}</span>
@@ -6925,7 +7015,9 @@ window.swapRoom=(()=>{
         button('detail',s.id,`<span>${esc(!active?'Swap ansehen':row.out&&row.received&&!row.ok?'Empfang bestätigen':'Zur Übergabe')}</span>${icon('chevronRight',18)}`,'pr-link');
       const focus=panel.contains(document.activeElement)?document.activeElement?.dataset.plan:null;
       const y=panel.scrollTop;
-      panel.innerHTML=`${origin}${ticket}${planInfo}${planActions}${next}`;
+      toggle?.querySelector('.pr-terms')?.remove();
+      panel.innerHTML=`${origin}${terms}${revised}${planInfo}${planActions}${next}`;
+      placeTerms();
       panel.scrollTop=y;
       panel.querySelectorAll('[data-plan]').forEach(b=>b.disabled=busy);
       if(focus&&!busy)[...panel.querySelectorAll('[data-plan]')].find(b=>b.dataset.plan===focus)?.focus({preventScroll:true});
@@ -7019,7 +7111,7 @@ window.swapRoom=(()=>{
     }
     return {refresh,open:()=>{open();if(ready&&!error&&!plan&&editable)edit()}};
   }
-  return {mount,strip};
+  return {mount,strip,ticket};
 })();
 
 ;
@@ -7083,23 +7175,19 @@ function luSelection(list,ctx){
   .sort((a,b)=>Number(b.match.strong)-Number(a.match.strong)||b.match.score-a.match.score);
 }
 
-function luIntro(list,ctx){
- const picks=luSelection(list,ctx);
- const names=new Map();
- for(const {match:m} of picks)if(m.person.avatarUrl)names.set(m.person.id,m.person);
+function luIntro(picks,ctx){
  const first=ctx.me?.display_name?.trim().split(/\s+/)[0];
- const title=first?'Hey, '+first+'!':'Hey!';
- const caption=picks.length===0?'Welche Skills suchst du?':picks.length===1?'1 Projekt passt zu dir':picks.length+' Projekte passen zu dir';
- const faces=Array.from(names.values()).slice(0,3).map(p=>avatar(p,31)).join('');
+ const greeting=first&&first.length<=12?`<b>${esc(first)},</b> `:'';
+ const caption=picks.length===0?(greeting?'welche':'Welche')+' Skills suchst du?':
+  picks.length===1?'1 Projekt passt zu dir':picks.length+' Projekte passen zu dir';
  return `<button ${act('luPicks')} class="luIntro" aria-haspopup="dialog">
-  ${luStamp()}<span class="luWords"><b>${esc(title)}</b><small>${caption}</small></span>
-  <span class="luFaces" aria-hidden="true">${faces}</span>${icon('chevronRight',18)}
+  ${luStamp()}<span class="luWords">${greeting}<small>${caption}</small></span>${icon('chevronRight',18)}
  </button>`;
 }
 
 function showLuPicks(){
  const ctx=discoveryContext(),picks=luSelection(findResults({tab:'forYou'}),ctx);
- const intro=`<div class="luNote">${luStamp(picks.length?'happy':'idle')}<p>${picks.length?'Hier sucht jemand genau das, was du anbietest. Und umgekehrt.':'Für deine Skills gibt es gerade keinen direkten Tausch. Du kannst im Profil weitere Skills ergänzen.'}</p></div>`;
+ const intro=`<div class="luNote">${luStamp(picks.length?'happy':'idle')}<p>${picks.length?'Hier passen eure Skills in beide Richtungen. Tippe auf ein Projekt, um die gemeinsamen Zeiten zu sehen.':'Für deine Skills gibt es gerade keinen direkten Tausch. Du kannst im Profil weitere Skills ergänzen.'}</p></div>`;
  const rows=picks.map(({o,match:m})=>{
   const p=m.person,src=o.reel?o.posterUrl:o.mediaUrl;
   const time=m.schedule.placeConflict?'Ort abstimmen':m.schedule.timeConflict?'Zeit abstimmen':
