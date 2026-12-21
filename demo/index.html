@@ -7153,7 +7153,7 @@ function creationChoices(){
 // Plus is a local, reversible preview, never a billing or entitlement source.
 const SwapPlus=(()=>{
  const wall=byId('plusWall');
- const plans={plus:{name:'Plus',price:'6,99 €'},student:{name:'Plus für Studis',price:'2,99 €'}};
+ const plans={plus:{name:'Plus',price:'6,99 €'},student:{name:'Plus für Studis',price:'2,99 €'}};
  let preview=null,selected='plus',opener,owner;
  const active=()=>preview?.user===uid && !!preview?.plan;
  const star=(className='')=>`<svg class="${className}" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3c.4-1.6 2.5-1.6 3 0 1.1 4.7 2.6 6.1 7.6 7.5 1.6.4 1.6 2.5 0 3-5 1.3-6.5 3-7.6 7.5-.5 1.6-2.6 1.6-3 0-1.2-4.5-2.8-6.2-7.5-7.5-1.6-.5-1.6-2.6 0-3C7.2 9.1 8.8 7.7 10 3Z"/></svg>`;
